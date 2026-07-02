@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title id="page-title">Villa Guide</title>
+  <link rel="apple-touch-icon" href="ile-de-re-klein-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+/* ====================================================
+   VARIABLES & RESET
+   ==================================================== */
+:root {
+  --primary: #1B6CA8;
+  --primary-dark: #155489;
+  --primary-light: #EBF4FC;
+  --accent: #E07B39;
+  --accent-light: #FEF0E6;
+  --sand: #F5EDD8;
+  --success: #059669;
+  --danger: #DC2626;
+  --text: #1C1E2A;
+  --text-muted: #6B7280;
+  --text-light: #9CA3AF;
+  --border: #E5E7EB;
+  --border-light: #F3F4F6;
+  --bg: #FAFAF8;
+  --bg-card: #FFFFFF;
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --nav-h: 64px;
+  --trans: all 0.2s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, textarea, select { font-family: inherit; outline: none; }
+
+/* ====================================================
+   GUEST LAYOUT
+   ==================================================== */
+#guest-view {
+  min-height: 100vh;
+  padding-bottom: calc(var(--nav-h) + 16px);
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(160deg, #1B6CA8 0%, #0D3F6B 100%);
+  color: white;
+  padding: 52px 20px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.06); border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -60px; left: -20px;
+  width: 160px; height: 160px;
+  background: rgba(255,255,255,0.04); border-radius: 50%;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.3px;
+  margin-bottom: 16px; color: rgba(255,255,255,0.9);
+}
+.hero h1 {
+  font-size: clamp(1.9rem, 6vw, 2.5rem);
+  font-weight: 700; line-height: 1.15; margin-bottom: 8px;
+}
+.hero-subtitle {
+  font-size: 0.95rem; color: rgba(255,255,255,0.7); line-height: 1.5;
+}
+.hero-admin-btn {
+  position: absolute; top: 16px; right: 16px;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.1); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.4); font-size: 1rem;
+  transition: var(--trans);
+}
+.hero-admin-btn:hover { background: rgba(255,255,255,0.2); color: white; }
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  display: flex; z-index: 100;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+}
+.nav-tab {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px; padding: 8px;
+  color: var(--text-muted);
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.3px;
+  transition: var(--trans); position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-tab.active { color: var(--primary); }
+.nav-tab.active::before {
+  content: '';
+  position: absolute; top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 40px; height: 3px;
+  background: var(--primary); border-radius: 0 0 4px 4px;
+}
+.nav-tab-icon { font-size: 1.4rem; line-height: 1; }
+
+/* TAB CONTENT */
+.tab-content {
+  display: none; padding: 20px 16px;
+  max-width: 640px; margin: 0 auto;
+}
+.tab-content.active { display: block; }
+
+/* SECTION HEADER */
+.section-header { margin-bottom: 20px; }
+.section-header h2 { font-size: 1.4rem; font-weight: 600; margin-bottom: 4px; }
+.section-header p { color: var(--text-muted); font-size: 0.875rem; }
+
+/* CARDS */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden; margin-bottom: 12px;
+}
+.card-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px; cursor: pointer;
+  user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.card-header:hover { background: var(--bg); }
+.card-icon {
+  width: 44px; height: 44px;
+  background: var(--primary-light); border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.card-icon.accent { background: var(--accent-light); }
+.card-icon.sand { background: var(--sand); }
+.card-info { flex: 1; min-width: 0; }
+.card-title {
+  font-size: 0.95rem; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.card-subtitle { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+.card-chevron { color: var(--text-light); font-size: 1.1rem; transition: transform 0.2s ease; flex-shrink: 0; }
+.card.expanded .card-chevron { transform: rotate(180deg); }
+.card-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border-light); }
+.card.expanded .card-body { display: block; }
+.card-body-inner { padding-top: 14px; }
+
+/* WIFI CARD */
+.wifi-card {
+  background: linear-gradient(135deg, #1B6CA8 0%, #0D3F6B 100%);
+  color: white; border-radius: var(--radius); padding: 20px;
+  margin-bottom: 12px; position: relative; overflow: hidden;
+}
+.wifi-card::after {
+  content: '📶'; position: absolute; right: 16px; top: 16px;
+  font-size: 2rem; opacity: 0.25;
+}
+.wifi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; margin-bottom: 4px; }
+.wifi-network { font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; }
+.wifi-password-row {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.15); border-radius: var(--radius-sm); padding: 10px 14px;
+}
+.wifi-password-val { flex: 1; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.5px; word-break: break-all; }
+.wifi-password-val.hidden-val { letter-spacing: 3px; }
+.wifi-qr-wrap {
+  display: flex; flex-direction: column; align-items: center; margin-top: 16px;
+  background: white; border-radius: 10px; padding: 12px; width: fit-content;
+}
+.wifi-qr-label { color: #1B6CA8; font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1px; margin-top: 8px; }
+.wifi-btn {
+  background: rgba(255,255,255,0.2); border-radius: var(--radius-xs);
+  padding: 5px 10px; color: white; font-size: 0.78rem; font-weight: 500;
+  transition: var(--trans); white-space: nowrap; flex-shrink: 0;
+}
+.wifi-btn:hover { background: rgba(255,255,255,0.3); }
+
+/* RULES LIST */
+.rules-list { list-style: none; }
+.rule-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--border-light);
+  font-size: 0.875rem; line-height: 1.5;
+}
+.rule-item:last-child { border-bottom: none; }
+.rule-icon { font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
+
+/* CONTACTS */
+.contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.contact-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px; text-align: center;
+}
+.contact-icon { font-size: 1.5rem; margin-bottom: 6px; }
+.contact-name { font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
+.contact-phone { font-size: 0.9rem; color: var(--primary); font-weight: 600; }
+.contact-note { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+
+/* APPLIANCE DETAILS */
+.appliance-instructions {
+  font-size: 0.875rem; line-height: 1.7; color: var(--text);
+  margin-bottom: 12px; white-space: pre-wrap;
+}
+.tips-list { list-style: none; margin-bottom: 12px; }
+.tip-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 6px 0; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;
+}
+.tip-item::before { content: '💡'; font-size: 0.9rem; flex-shrink: 0; }
+.manual-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--primary-light); color: var(--primary);
+  padding: 8px 14px; border-radius: var(--radius-sm);
+  font-size: 0.82rem; font-weight: 500; transition: var(--trans);
+}
+.manual-btn:hover { background: var(--primary); color: white; }
+
+/* ====================================================
+   DISCOVERY TAB
+   ==================================================== */
+.theme-filters {
+  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+  margin-bottom: 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.theme-filters::-webkit-scrollbar { display: none; }
+.theme-pill {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 24px;
+  border: 1.5px solid var(--border); background: var(--bg-card);
+  color: var(--text-muted); font-size: 0.82rem; font-weight: 500;
+  white-space: nowrap; transition: var(--trans); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.theme-pill.active { background: var(--primary); border-color: var(--primary); color: white; }
+.theme-pill-icon { font-size: 1rem; }
+.discovery-section { display: none; }
+.discovery-section.active { display: block; }
+.discovery-items { display: flex; flex-direction: column; gap: 12px; }
+.discovery-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-xs);
+}
+.discovery-card-header {
+  display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px;
+}
+.discovery-name { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.discovery-map-btn {
+  background: var(--primary-light); color: var(--primary);
+  border-radius: var(--radius-xs); padding: 5px 10px;
+  font-size: 0.75rem; font-weight: 500; white-space: nowrap;
+  display: flex; align-items: center; gap: 4px;
+  transition: var(--trans); flex-shrink: 0; margin-left: 8px;
+}
+.discovery-map-btn:hover { background: var(--primary); color: white; }
+.discovery-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 8px; }
+.discovery-tip {
+  display: flex; align-items: flex-start; gap: 6px;
+  background: var(--accent-light); border-radius: var(--radius-xs);
+  padding: 8px 10px; font-size: 0.8rem; color: #92400E; line-height: 1.4;
+}
+.discovery-tip-icon { flex-shrink: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 2px 8px;
+  font-size: 0.72rem; color: var(--text-muted); font-weight: 500;
+}
+.alert-box {
+  background: #FFFBEB; border: 1px solid #F59E0B; border-left: 4px solid #F59E0B;
+  border-radius: var(--radius-sm); padding: 12px 14px;
+  font-size: 0.85rem; line-height: 1.5; color: #78350F; margin-bottom: 16px;
+}
+
+/* ====================================================
+   ADMIN — LOGIN
+   ==================================================== */
+.login-screen {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: #0F172A; padding: 20px;
+}
+.login-card {
+  background: #1E293B; border: 1px solid #334155;
+  border-radius: var(--radius-lg); padding: 36px;
+  width: 100%; max-width: 360px; text-align: center;
+}
+.login-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.login-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #E2E8F0; margin-bottom: 6px; }
+.login-sub { font-size: 0.875rem; color: #64748B; margin-bottom: 24px; }
+.login-error {
+  background: rgba(220,38,38,0.15); border: 1px solid rgba(220,38,38,0.3);
+  color: #FCA5A5; border-radius: var(--radius-sm);
+  padding: 10px; font-size: 0.82rem; margin-bottom: 14px; display: none;
+}
+
+/* ====================================================
+   ADMIN — MAIN LAYOUT
+   ==================================================== */
+#admin-view { display: none; min-height: 100vh; background: #0F172A; }
+#admin-view.active { display: flex; }
+
+.admin-sidebar {
+  width: 220px; background: #1E293B;
+  padding: 24px 0; display: flex; flex-direction: column;
+  flex-shrink: 0; min-height: 100vh; position: sticky; top: 0;
+  overflow-y: auto;
+}
+.admin-logo {
+  padding: 0 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;
+}
+.admin-logo-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: white; font-weight: 600; }
+.admin-logo-sub { font-size: 0.7rem; color: #475569; margin-top: 2px; }
+.admin-nav-section { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; color: #475569; font-weight: 600; padding: 12px 20px 4px; }
+.admin-nav-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 20px; color: #94A3B8; font-size: 0.84rem; font-weight: 400;
+  transition: var(--trans); cursor: pointer; width: 100%; text-align: left;
+}
+.admin-nav-item:hover { background: rgba(255,255,255,0.04); color: #E2E8F0; }
+.admin-nav-item.active { background: rgba(27,108,168,0.25); color: #93C5FD; font-weight: 500; }
+.admin-nav-icon { font-size: 1rem; }
+.logout-btn {
+  margin-top: auto; padding: 12px 20px;
+  display: flex; align-items: center; gap: 8px;
+  color: #64748B; font-size: 0.84rem; cursor: pointer; transition: var(--trans);
+}
+.logout-btn:hover { color: #E2E8F0; }
+
+.admin-main { flex: 1; padding: 32px; overflow-y: auto; background: #0F172A; }
+.admin-panel { display: none; }
+.admin-panel.active { display: block; }
+
+.admin-section-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #E2E8F0; margin-bottom: 6px; }
+.admin-section-sub { color: #64748B; font-size: 0.875rem; margin-bottom: 28px; }
+
+/* ADMIN FORMS */
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 0.8rem; font-weight: 500; color: #94A3B8; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.form-input, .form-textarea, .form-select {
+  width: 100%; background: #1E293B; border: 1px solid #334155;
+  border-radius: var(--radius-sm); padding: 10px 14px;
+  color: #E2E8F0; font-size: 0.9rem; transition: var(--trans);
+}
+.form-input:focus, .form-textarea:focus { border-color: #3B82F6; box-shadow: 0 0 0 3px rgba(59,130,246,0.12); }
+.form-textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 18px; border-radius: var(--radius-sm);
+  font-size: 0.875rem; font-weight: 500; transition: var(--trans);
+  cursor: pointer; border: none; font-family: inherit;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-success { background: #059669; color: white; }
+.btn-success:hover { background: #047857; }
+.btn-danger { background: rgba(220,38,38,0.12); color: #FCA5A5; border: 1px solid rgba(220,38,38,0.25); }
+.btn-danger:hover { background: rgba(220,38,38,0.2); }
+.btn-ghost { background: rgba(255,255,255,0.04); color: #94A3B8; border: 1px solid #334155; }
+.btn-ghost:hover { background: rgba(255,255,255,0.08); color: #E2E8F0; }
+.btn-sm { padding: 5px 11px; font-size: 0.8rem; }
+
+/* ADMIN LIST */
+.admin-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.admin-list-item {
+  background: #1E293B; border: 1px solid #334155;
+  border-radius: var(--radius-sm); padding: 12px 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.admin-list-item-content { flex: 1; min-width: 0; }
+.admin-list-item-name { font-size: 0.875rem; font-weight: 500; color: #E2E8F0; }
+.admin-list-item-sub { font-size: 0.75rem; color: #64748B; margin-top: 2px; }
+.admin-list-actions { display: flex; gap: 5px; flex-shrink: 0; }
+.admin-empty { color: #475569; font-size: 0.875rem; padding: 12px; text-align: center; }
+
+/* ADMIN FORM CARD */
+.admin-form-card {
+  background: #1E293B; border: 1px solid #334155;
+  border-radius: var(--radius); padding: 20px; margin-top: 12px;
+}
+.admin-form-card-title {
+  font-size: 0.95rem; font-weight: 600; color: #E2E8F0;
+  margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #334155;
+}
+
+/* STATS */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.stat-card {
+  background: #1E293B; border: 1px solid #334155;
+  border-radius: var(--radius-sm); padding: 18px; text-align: center;
+}
+.stat-icon { font-size: 1.5rem; margin-bottom: 6px; }
+.stat-value { font-size: 1.7rem; font-weight: 700; color: #E2E8F0; line-height: 1; }
+.stat-label { font-size: 0.7rem; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 80px; left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #059669; color: white;
+  padding: 10px 20px; border-radius: 24px;
+  font-size: 0.875rem; font-weight: 500;
+  box-shadow: var(--shadow-md); opacity: 0; transition: all 0.25s ease;
+  z-index: 9999; white-space: nowrap; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .admin-sidebar { width: 56px; }
+  .admin-logo, .admin-nav-item span, .admin-nav-section, .logout-btn span { display: none; }
+  .admin-nav-item { justify-content: center; padding: 11px; }
+  .admin-nav-icon { font-size: 1.2rem; }
+  .admin-main { padding: 16px 12px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (min-width: 640px) { .tab-content { padding: 24px 20px; } }
+
+.divider { height: 1px; background: var(--border); margin: 14px 0; }
+.hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- ======================================================
+     GUEST VIEW
+     ====================================================== -->
+<div id="guest-view">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-tag">
+      <span>🏡</span>
+      <span id="hero-tagline">Guide de votre séjour</span>
+    </div>
+    <h1 id="hero-name">Villa Indigo</h1>
+    <p class="hero-subtitle" id="hero-address">40 rue du 14 juillet · Sainte-Marie-de-Ré</p>
+    <button class="hero-admin-btn" id="admin-trigger" title="Administration">⚙️</button>
+  </div>
+
+  <!-- Maison Tab -->
+  <div class="tab-content active" id="tab-maison">
+    <div class="section-header">
+      <h2>La Maison</h2>
+      <p>Tout ce qu'il faut savoir pour votre séjour</p>
+    </div>
+    <div id="wifi-section"></div>
+
+    <div class="card expanded" id="rules-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon">📋</div>
+        <div class="card-info">
+          <div class="card-title">Règles de la maison</div>
+          <div class="card-subtitle">À lire avant votre arrivée</div>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <ul class="rules-list" id="rules-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="appliances-section"></div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon accent">📞</div>
+        <div class="card-info">
+          <div class="card-title">Contacts d'urgence</div>
+          <div class="card-subtitle">En cas de besoin</div>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="contacts-grid" id="contacts-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discovery Tab -->
+  <div class="tab-content" id="tab-discover">
+    <div class="section-header">
+      <h2>Découverte</h2>
+      <p id="discover-subtitle">Les meilleures adresses de l'île</p>
+    </div>
+    <div class="alert-box hidden" id="discover-alert"></div>
+    <div class="theme-filters" id="theme-filters"></div>
+    <div id="discovery-content"></div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-tab active" onclick="switchTab('maison', this)">
+      <span class="nav-tab-icon">🏡</span>
+      <span>La Maison</span>
+    </button>
+    <button class="nav-tab" onclick="switchTab('discover', this)">
+      <span class="nav-tab-icon">🗺️</span>
+      <span>Découverte</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ======================================================
+     ADMIN LOGIN
+     ====================================================== -->
+<div id="admin-login" style="display:none">
+  <div class="login-screen">
+    <div class="login-card">
+      <div class="login-icon">🔐</div>
+      <div class="login-title">Espace Admin</div>
+      <div class="login-sub">Accès réservé au propriétaire</div>
+      <div class="login-error" id="login-error">Mot de passe incorrect</div>
+      <input type="password" class="form-input" id="admin-password-input"
+        placeholder="Mot de passe" style="margin-bottom:14px;text-align:center"
+        onkeydown="if(event.key==='Enter')checkAdminPass()">
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button class="btn btn-primary" onclick="checkAdminPass()">🔓 Accéder</button>
+        <button class="btn btn-ghost" onclick="showGuest()">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     ADMIN VIEW
+     ====================================================== -->
+<div id="admin-view">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="admin-logo">
+      <div class="admin-logo-title">⚙️ Admin</div>
+      <div class="admin-logo-sub">Panneau de gestion</div>
+    </div>
+
+    <div class="admin-nav-section">CONTENU</div>
+    <button class="admin-nav-item active" onclick="showAdminPanel('dashboard',this)">
+      <span class="admin-nav-icon">📊</span><span>Tableau de bord</span>
+    </button>
+    <button class="admin-nav-item" onclick="showAdminPanel('property',this)">
+      <span class="admin-nav-icon">🏡</span><span>Propriété</span>
+    </button>
+    <button class="admin-nav-item" onclick="showAdminPanel('wifi',this)">
+      <span class="admin-nav-icon">📶</span><span>Wi-Fi</span>
+    </button>
+    <button class="admin-nav-item" onclick="showAdminPanel('rules',this)">
+      <span class="admin-nav-icon">📋</span><span>Règles</span>
+    </button>
+    <button class="admin-nav-item" onclick="showAdminPanel('appliances',this)">
+      <span class="admin-nav-icon">🔧</span><span>Équipements</span>
+    </button>
+    <button class="admin-nav-item" onclick="showAdminPanel('contacts',this)">
+      <span class="admin-nav-icon">📞</span><span>Contacts</span>
+    </button>
+
+    <div class="admin-nav-section">DÉCOUVERTE</div>
+    <button class="admin-nav-item" onclick="showAdminPanel('discovery',this)">
+      <span class="admin-nav-icon">🗺️</span><span>Thèmes & Lieux</span>
+    </button>
+
+    <button class="logout-btn" onclick="showGuest()">
+      <span>👁️</span><span>Voir le site</span>
+    </button>
+  </aside>
+
+  <!-- Admin Content -->
+  <main class="admin-main">
+
+    <!-- Dashboard -->
+    <div class="admin-panel active" id="panel-dashboard">
+      <div class="admin-section-title" id="dash-title">Tableau de bord</div>
+      <div class="admin-section-sub" id="dash-sub">Bienvenue dans votre espace de gestion</div>
+      <div class="stats-grid" id="dash-stats"></div>
+      <div style="margin-top:28px;padding:18px;background:#1E293B;border:1px solid #334155;border-radius:12px">
+        <div style="font-size:0.8rem;color:#64748B;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">MOT DE PASSE ADMIN PAR DÉFAUT</div>
+        <div style="color:#93C5FD;font-family:monospace;font-size:1rem">admin123</div>
+        <div style="color:#475569;font-size:0.78rem;margin-top:4px">Changez-le dans la section Propriété → Sécurité</div>
+      </div>
+    </div>
+
+    <!-- Property -->
+    <div class="admin-panel" id="panel-property">
+      <div class="admin-section-title">Propriété</div>
+      <div class="admin-section-sub">Informations générales de votre hébergement</div>
+      <div class="admin-form-card">
+        <div class="admin-form-card-title">🏡 Identité</div>
+        <div class="form-group">
+          <label class="form-label">Nom de la villa</label>
+          <input class="form-input" id="prop-name" placeholder="ex: Villa Indigo">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Adresse</label>
+          <input class="form-input" id="prop-address" placeholder="ex: 40 rue du 14 juillet, Sainte-Marie-de-Ré">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sous-titre héro</label>
+          <input class="form-input" id="prop-tagline" placeholder="ex: Île de Ré · Face à l'océan">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Texte intro Découverte</label>
+          <input class="form-input" id="prop-discover-sub" placeholder="ex: Les meilleures adresses de l'île">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Alerte Découverte (optionnel)</label>
+          <textarea class="form-textarea" id="prop-alert" placeholder="ex: ⚠️ Pensez à réserver vos restaurants bien à l'avance !" style="min-height:70px"></textarea>
+        </div>
+        <div class="divider"></div>
+        <div class="admin-form-card-title">🔐 Sécurité</div>
+        <div class="form-group">
+          <label class="form-label">Nouveau mot de passe admin</label>
+          <input class="form-input" id="prop-newpass" type="password" placeholder="Laisser vide = inchangé">
+        </div>
+        <button class="btn btn-success" onclick="saveProperty()">💾 Enregistrer</button>
+      </div>
+    </div>
+
+    <!-- WiFi -->
+    <div class="admin-panel" id="panel-wifi">
+      <div class="admin-section-title">Wi-Fi</div>
+      <div class="admin-section-sub">Informations de connexion pour vos hôtes</div>
+      <div class="admin-form-card">
+        <div class="form-group">
+          <label class="form-label">Nom du réseau (SSID)</label>
+          <input class="form-input" id="wifi-network" placeholder="ex: VillaIndigo_5G">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mot de passe</label>
+          <input class="form-input" id="wifi-pass" placeholder="ex: MonMotDePasse123">
+        </div>
+        <button class="btn btn-success" onclick="saveWifi()">💾 Enregistrer</button>
+      </div>
+    </div>
+
+    <!-- Rules -->
+    <div class="admin-panel" id="panel-rules">
+      <div class="admin-section-title">Règles de la maison</div>
+      <div class="admin-section-sub">Affiché aux hôtes dans la section La Maison</div>
+      <div class="admin-list" id="rules-admin-list"></div>
+      <div class="admin-form-card">
+        <div class="admin-form-card-title" id="rule-form-title">➕ Ajouter une règle</div>
+        <input type="hidden" id="editing-rule-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Icône (emoji)</label>
+            <input class="form-input" id="rule-icon" placeholder="🚫" maxlength="4">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Règle</label>
+            <input class="form-input" id="rule-text" placeholder="ex: Non fumeur à l'intérieur">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-success" onclick="saveRule()">💾 Enregistrer</button>
+          <button class="btn btn-ghost btn-sm" onclick="cancelEditRule()">Annuler</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appliances -->
+    <div class="admin-panel" id="panel-appliances">
+      <div class="admin-section-title">Équipements</div>
+      <div class="admin-section-sub">Appareils, modes d'emploi et conseils d'utilisation</div>
+      <div class="admin-list" id="appliances-admin-list"></div>
+      <div class="admin-form-card">
+        <div class="admin-form-card-title" id="appl-form-title">➕ Ajouter un équipement</div>
+        <input type="hidden" id="editing-appl-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Icône (emoji)</label>
+            <input class="form-input" id="appl-icon" placeholder="🍳" maxlength="4">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom</label>
+            <input class="form-input" id="appl-name" placeholder="ex: Four SMEG">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sous-titre</label>
+          <input class="form-input" id="appl-subtitle" placeholder="ex: Four vapeur multifonction">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Instructions d'utilisation</label>
+          <textarea class="form-textarea" id="appl-instructions" placeholder="1. Allumer...&#10;2. Sélectionner..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Conseils (un par ligne)</label>
+          <textarea class="form-textarea" id="appl-tips" placeholder="Conseil 1&#10;Conseil 2"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Lien manuel officiel (URL)</label>
+          <input class="form-input" id="appl-manual" placeholder="https://...">
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-success" onclick="saveAppliance()">💾 Enregistrer</button>
+          <button class="btn btn-ghost btn-sm" onclick="cancelEditAppliance()">Annuler</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contacts -->
+    <div class="admin-panel" id="panel-contacts">
+      <div class="admin-section-title">Contacts d'urgence</div>
+      <div class="admin-section-sub">Numéros importants pour vos hôtes</div>
+      <div class="admin-list" id="contacts-admin-list"></div>
+      <div class="admin-form-card">
+        <div class="admin-form-card-title" id="contact-form-title">➕ Ajouter un contact</div>
+        <input type="hidden" id="editing-contact-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Icône</label>
+            <input class="form-input" id="contact-icon" placeholder="🚒" maxlength="4">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom</label>
+            <input class="form-input" id="contact-name" placeholder="ex: Pompiers">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Téléphone</label>
+            <input class="form-input" id="contact-phone" placeholder="18">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Note (optionnel)</label>
+            <input class="form-input" id="contact-note" placeholder="ex: 24h/24">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-success" onclick="saveContact()">💾 Enregistrer</button>
+          <button class="btn btn-ghost btn-sm" onclick="cancelEditContact()">Annuler</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discovery -->
+    <div class="admin-panel" id="panel-discovery">
+      <div class="admin-section-title">Découverte locale</div>
+      <div class="admin-section-sub">Thèmes et lieux à recommander à vos hôtes</div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="color:#64748B;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;font-weight:600">THÈMES</div>
+        <button class="btn btn-ghost btn-sm" onclick="toggleThemeForm()">➕ Nouveau thème</button>
+      </div>
+      <div class="admin-list" id="themes-admin-list"></div>
+
+      <div class="admin-form-card hidden" id="theme-form-card">
+        <div class="admin-form-card-title" id="theme-form-title">➕ Ajouter un thème</div>
+        <input type="hidden" id="editing-theme-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Icône</label>
+            <input class="form-input" id="theme-icon" placeholder="🏖️" maxlength="4">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom du thème</label>
+            <input class="form-input" id="theme-name" placeholder="ex: Plages">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-success" onclick="saveTheme()">💾 Enregistrer</button>
+          <button class="btn btn-ghost btn-sm" onclick="cancelEditTheme()">Annuler</button>
+        </div>
+      </div>
+
+      <!-- Items section -->
+      <div id="items-admin-section" class="hidden" style="margin-top:24px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div style="color:#64748B;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;font-weight:600">
+            LIEUX — <span id="current-theme-label" style="color:#93C5FD"></span>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="toggleItemForm()">➕ Nouveau lieu</button>
+        </div>
+        <div class="admin-list" id="items-admin-list"></div>
+
+        <div class="admin-form-card hidden" id="item-form-card">
+          <div class="admin-form-card-title" id="item-form-title">➕ Ajouter un lieu</div>
+          <input type="hidden" id="editing-item-id">
+          <input type="hidden" id="editing-item-theme-id">
+          <div class="form-group">
+            <label class="form-label">Nom du lieu</label>
+            <input class="form-input" id="item-name" placeholder="ex: Plage du Gros Jonc">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" id="item-desc" placeholder="Description pour vos hôtes..." style="min-height:80px"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">✨ Conseil personnel (optionnel)</label>
+            <input class="form-input" id="item-tip" placeholder="ex: Allez-y au coucher du soleil !">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lien Google Maps</label>
+            <input class="form-input" id="item-map" placeholder="https://maps.google.com/...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tags (séparés par des virgules)</label>
+            <input class="form-input" id="item-tags" placeholder="ex: famille, coucher de soleil, surf">
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-success" onclick="saveItem()">💾 Enregistrer</button>
+            <button class="btn btn-ghost btn-sm" onclick="cancelEditItem()">Annuler</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DEFAULT DATA — Villa Indigo, Île de Ré
+   ============================================================ */
+const DEFAULT_DATA = {
+  property: {
+    name: "Villa Indigo",
+    address: "40 rue du 14 juillet · Sainte-Marie-de-Ré",
+    tagline: "Île de Ré · Sainte-Marie-de-Ré",
+    discoverSub: "Les meilleures adresses de l'Île de Ré",
+    discoverAlert: "⚠️ Réservez vos restaurants et cabanes à huîtres bien à l'avance, surtout en juillet et août. L'île de Ré est très prisée l'été !",
+    adminPassword: "admin123"
+  },
+  wifi: { network: "Villaindigo", password: "Villa@17740" },
+  rules: [
+    { id:"r1", icon:"🚭", text:"Non-fumeur à l'intérieur de la villa" },
+    { id:"r2", icon:"🐾", text:"Animaux de compagnie non acceptés" },
+    { id:"r3", icon:"🔕", text:"Respect du voisinage après 22h" },
+    { id:"r4", icon:"🗑️", text:"Tri sélectif obligatoire (bacs prévus à l'extérieur)" },
+    { id:"r5", icon:"🔑", text:"Check-out à 10h — clés à laisser dans la boîte" },
+    { id:"r6", icon:"🏊", text:"Pas de verre au bord de la piscine" },
+    { id:"r7", icon:"💧", text:"Eau précieuse sur l'île — merci d'en limiter la consommation" },
+    { id:"r8", icon:"🛏️", text:"Check-in à partir de 16h" },
+    { id:"r9", icon:"🧴", text:"Coussins blancs à l'extérieur — merci de poser une serviette avant de vous allonger pour éviter les taches de crème solaire" }
+  ],
+  contacts: [
+    { id:"c1", icon:"🚒", name:"Pompiers",      phone:"18",             note:"" },
+    { id:"c2", icon:"🚔", name:"Police",        phone:"17",             note:"" },
+    { id:"c3", icon:"🏥", name:"SAMU",          phone:"15",             note:"" },
+    { id:"c4", icon:"☎️", name:"Urgences EU",  phone:"112",            note:"Depuis mobile" },
+    { id:"c5", icon:"🏡", name:"Conciergerie",  phone:"06 70 03 30 73", note:"Emmanuelle" }
+  ],
+  appliances: [
+    {
+      id:"a1", icon:"❄️", name:"Cave à vin Liebherr", subtitle:"Cave multizone",
+      instructions:"Deux zones de température indépendantes.\n• Zone haute : vins blancs (8–12°C)\n• Zone basse : vins rouges (14–18°C)\nRéglage via le panneau tactile en haut de la porte.",
+      tips:["Ne pas modifier les températures pendant votre séjour","Les bouteilles sont orientées horizontalement pour une conservation optimale"],
+      manualUrl:"https://www.liebherr.com/fr/fra/particuliers/produits/menager/cave-a-vin/"
+    },
+    {
+      id:"a2", icon:"🍽️", name:"Lave-vaisselle SMEG", subtitle:"STL67329L",
+      instructions:"1. Chargez la vaisselle (grands plats en bas, verres en haut)\n2. Ajoutez une tablette dans le compartiment prévu\n3. Vérifiez le sel et le liquide de rinçage\n4. Sélectionnez le programme et appuyez sur Start",
+      tips:["Programme ECO 50° recommandé au quotidien","Videz le filtre régulièrement","Laissez la porte entrouverte à la fin pour optimiser le séchage"],
+      manualUrl:"https://www.smeg.com/fr/produits/lave-vaisselle/"
+    },
+    {
+      id:"a3", icon:"🔥", name:"Plaque induction NOVY", subtitle:"Hotte intégrée",
+      instructions:"La plaque NOVY intègre la hotte directement dans le plan de cuisson.\n1. Hotte s'active automatiquement à la cuisson\n2. Contrôle des zones via les touches tactiles\n3. Vitesse d'aspiration réglable sur le panneau latéral",
+      tips:["Utilisez uniquement des casseroles compatibles induction (testez avec un aimant)","La hotte intégrée est très silencieuse et efficace"],
+      manualUrl:"https://www.novy.com/fr-fr"
+    },
+    {
+      id:"a4", icon:"📺", name:"TV Samsung The Frame", subtitle:"QE75LS03A · 75 pouces",
+      instructions:"La TV affiche des œuvres d'art en mode veille (Mode Art).\n• Bouton Power pour allumer\n• Source HDMI 1 : lecteur Blu-ray\n• Netflix, Prime Video via la télécommande Smart\n• Appui long Power pour revenir au Mode Art",
+      tips:["Le Mode Art peut être désactivé si l'affichage vous gêne","Wi-Fi intégré — connectez votre compte streaming"],
+      manualUrl:"https://www.samsung.com/fr/support/model/QE75LS03AAUXXH/"
+    },
+    {
+      id:"a5", icon:"🥩", name:"Plancha Forge Adour", subtitle:"Plancha gaz extérieure",
+      instructions:"Installée sur la terrasse.\n1. Ouvrez le robinet de la bouteille de gaz\n2. Tournez le bouton sur maxi + appuyez sur le piézo\n3. Préchauffez 5 minutes\n4. Nettoyez à chaud avec une spatule et du gros sel",
+      tips:["Ne jamais laisser la plancha allumée sans surveillance","Enduisez légèrement d'huile après nettoyage pour protéger la plaque"],
+      manualUrl:"https://www.forgeadour.com/"
+    },
+    {
+      id:"a6", icon:"❄️", name:"Climatisation réversible", subtitle:"Contrôle Heliapp",
+      instructions:"Contrôle via l'application Heliapp ou les télécommandes dans chaque pièce.\n• Température recommandée en été : 24–26°C\n• Mode nuit : programme automatique dès 23h",
+      tips:["Fermez volets et fenêtres pour une climatisation efficace","Le mode déshumidification est utile les jours humides"],
+      manualUrl:""
+    }
+  ],
+  discovery: {
+    themes: [
+      {
+        id:"t1", icon:"🏖️", name:"Plages",
+        items:[
+          { id:"i1", name:"Plage du Gros Jonc",
+            description:"L'une des plus belles plages de l'île, sauvage et préservée côté océan. Idéale pour le surf et les grandes marées.",
+            tip:"Allez-y au coucher du soleil — c'est l'un des plus beaux spectacles de l'île !",
+            mapUrl:"https://maps.google.com/?q=Plage+du+Gros+Jonc+Île+de+Ré", tags:["sunset","surf","sauvage"] },
+          { id:"i2", name:"Conche des Baleines",
+            description:"Grande plage au nord de l'île, proche du Phare des Baleines. Eau claire, sable fin, idéale pour les familles.",
+            tip:"Combinez la baignade avec une visite du Phare des Baleines juste à côté.",
+            mapUrl:"https://maps.google.com/?q=Conche+des+Baleines+Ile+de+Re", tags:["famille","phare","baignade"] },
+          { id:"i3", name:"Plage des Grenettes",
+            description:"Plage côté pertuis, eau peu profonde et chaude. Parfaite pour les enfants en bas âge.",
+            tip:"Eau très calme et peu profonde — parfaite pour les petits.",
+            mapUrl:"https://maps.google.com/?q=Plage+des+Grenettes+Sainte-Marie-de-Re", tags:["enfants","calme","pertuis"] },
+          { id:"i4", name:"Plage de Rivedoux",
+            description:"Première plage en arrivant sur l'île après le pont. Longue, spacieuse, très accessible.",
+            tip:"Moins fréquentée que les plages du centre — idéale si vous arrivez directement.",
+            mapUrl:"https://maps.google.com/?q=Plage+de+Rivedoux+Île+de+Ré", tags:["spacieuse","kitesurf","accessible"] }
+        ]
+      },
+      {
+        id:"t2", icon:"🦪", name:"Restaurants & Huîtres",
+        items:[
+          { id:"i5", name:"La Na-Cre (Loix)",
+            description:"Cabane à huîtres incontournable à Loix. Huîtres fraîches, vin blanc local, pieds dans le sable.",
+            tip:"Stop obligatoire sur le trajet vélo Saint-Martin → Loix. Arrivez tôt, ça se remplit vite !",
+            mapUrl:"https://maps.google.com/?q=La+Na-Cre+Loix+Ile+de+Re", tags:["huîtres","incontournable","vélo"] },
+          { id:"i6", name:"Le Chat Botté (Saint-Clément-des-Baleines)",
+            description:"Restaurant gastronomique réputé dans le nord de l'île. Cuisine de la mer d'exception.",
+            tip:"Réservation indispensable plusieurs semaines à l'avance en été.",
+            mapUrl:"https://maps.google.com/?q=Le+Chat+Botté+Saint-Clement-des-Baleines", tags:["gastronomique","fruits de mer","réservation"] },
+          { id:"i7", name:"Les Embruns (Sainte-Marie-de-Ré)",
+            description:"Restaurant de plage avec vue sur l'océan. Poissons et fruits de mer, ambiance décontractée.",
+            tip:"Idéal pour un déjeuner les pieds dans l'eau.",
+            mapUrl:"https://maps.google.com/?q=Les+Embruns+Sainte-Marie-de-Re", tags:["plage","déjeuner","vue mer"] }
+        ]
+      },
+      {
+        id:"t3", icon:"🚲", name:"Vélo & Balades",
+        items:[
+          { id:"i8", name:"Saint-Martin → Loix via les marais",
+            description:"Le trajet vélo emblématique de l'île. Passage par les marais salants, pontons, panoramas uniques.",
+            tip:"Arrêt incontournable à La Na-Cre pour des huîtres ! Prévoir 2–3h avec les pauses.",
+            mapUrl:"https://maps.google.com/?q=Saint-Martin-de-Re+Ile+de+Re", tags:["emblématique","marais","famille"] },
+          { id:"i9", name:"Tour de l'île à vélo",
+            description:"110 km de pistes cyclables balisées font le tour complet de l'île. Réalisable en 1–2 jours.",
+            tip:"Partez tôt le matin pour éviter la chaleur et le vent. Les pistes sont très bien entretenues.",
+            mapUrl:"https://maps.google.com/?q=Ile+de+Re+piste+cyclable", tags:["sportif","nature","panorama"] }
+        ]
+      },
+      {
+        id:"t4", icon:"🏛️", name:"Villages & Culture",
+        items:[
+          { id:"i10", name:"Saint-Martin-de-Ré",
+            description:"Capitale de l'île, village fortifié UNESCO. Port de pêche animé, remparts, ruelles fleuries.",
+            tip:"Arrivez à vélo — le parking est difficile en été. Le marché du samedi matin est exceptionnel.",
+            mapUrl:"https://maps.google.com/?q=Saint-Martin-de-Re", tags:["UNESCO","marché","remparts","port"] },
+          { id:"i11", name:"Ars-en-Ré",
+            description:"Village authentique avec son clocher noir et blanc visible depuis la mer. Marais salants, ruelles blanches.",
+            tip:"Le clocher sert de repère aux marins depuis des siècles. Très photogénique au soleil couchant.",
+            mapUrl:"https://maps.google.com/?q=Ars-en-Re", tags:["authentique","clocher","sel","photo"] },
+          { id:"i12", name:"Phare des Baleines",
+            description:"Le phare emblématique à la pointe nord de l'île. 257 marches pour un panorama à 360°.",
+            tip:"Montez au coucher du soleil pour une vue inoubliable sur l'océan et les côtes.",
+            mapUrl:"https://maps.google.com/?q=Phare+des+Baleines+Ile+de+Re", tags:["panorama","coucher de soleil","photo"] }
+        ]
+      },
+      {
+        id:"t5", icon:"🌿", name:"Nature & Activités",
+        items:[
+          { id:"i13", name:"Réserve de Lilleau des Niges",
+            description:"Réserve ornithologique à Ars-en-Ré. Des milliers d'oiseaux migrateurs. Sentier de découverte balisé.",
+            tip:"Apportez des jumelles ! L'automne est la meilleure saison pour observer les oiseaux.",
+            mapUrl:"https://maps.google.com/?q=Lilleau+des+Niges+Reserve+Ile+de+Re", tags:["oiseaux","nature","randonnée"] },
+          { id:"i14", name:"Marais salants",
+            description:"Les marais de l'île de Ré produisent un sel réputé. Balade à vélo, observation des paludiers.",
+            tip:"Achetez sel et fleur de sel directement chez les paludiers — bien meilleur et moins cher !",
+            mapUrl:"https://maps.google.com/?q=Marais+salants+Ile+de+Re", tags:["sel","vélo","authentique"] }
+        ]
+      }
+    ]
+  }
+};
+
+/* ============================================================
+   STATE & INIT
+   ============================================================ */
+let data = {};
+let currentThemeId = null;
+let wifiVisible = false;
+
+function init() {
+  const saved = localStorage.getItem('villaGuideData_v1');
+  data = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+  renderGuest();
+}
+
+function persist() {
+  localStorage.setItem('villaGuideData_v1', JSON.stringify(data));
+  showToast('✅ Enregistré !');
+}
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ============================================================
+   GUEST — RENDER
+   ============================================================ */
+function renderGuest() {
+  const p = data.property || {};
+  document.getElementById('page-title').textContent = p.name || 'Villa Guide';
+  document.getElementById('hero-name').textContent = p.name || 'Villa';
+  document.getElementById('hero-address').textContent = p.address || '';
+  document.getElementById('hero-tagline').textContent = p.tagline || 'Guide de votre séjour';
+  document.getElementById('discover-subtitle').textContent = p.discoverSub || '';
+
+  const alertEl = document.getElementById('discover-alert');
+  if (p.discoverAlert) {
+    alertEl.textContent = p.discoverAlert;
+    alertEl.classList.remove('hidden');
+  } else {
+    alertEl.classList.add('hidden');
+  }
+  renderWifi(); renderRules(); renderAppliances(); renderContacts(); renderDiscovery();
+}
+
+/* WIFI */
+function renderWifi() {
+  wifiVisible = false;
+  const w = data.wifi || {};
+  document.getElementById('wifi-section').innerHTML = `
+    <div class="wifi-card">
+      <div class="wifi-label">Réseau Wi-Fi</div>
+      <div class="wifi-network">${esc(w.network || 'N/A')}</div>
+      <div class="wifi-password-row">
+        <span class="wifi-password-val hidden-val" id="wifi-pw-val">••••••••••</span>
+        <button class="wifi-btn" onclick="toggleWifi()">🔍 Voir</button>
+        <button class="wifi-btn" onclick="copyWifi()">📋 Copier</button>
+      </div>
+      <div class="wifi-qr-wrap">
+        <div id="wifi-qr-code"></div>
+        <div class="wifi-qr-label">Scanner pour se connecter</div>
+      </div>
+    </div>`;
+  // Générer le QR code WiFi
+  if (w.network && typeof QRCode !== 'undefined') {
+    new QRCode(document.getElementById('wifi-qr-code'), {
+      text: 'WIFI:S:' + w.network + ';T:WPA;P:' + w.password + ';;',
+      width: 140, height: 140,
+      colorDark: '#1B6CA8', colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+}
+
+function toggleWifi() {
+  wifiVisible = !wifiVisible;
+  const el = document.getElementById('wifi-pw-val');
+  const btn = el.nextElementSibling;
+  if (wifiVisible) {
+    el.textContent = data.wifi.password || '';
+    el.classList.remove('hidden-val');
+    btn.textContent = '🙈 Masquer';
+  } else {
+    el.textContent = '••••••••••';
+    el.classList.add('hidden-val');
+    btn.textContent = '🔍 Voir';
+  }
+}
+
+function copyWifi() {
+  navigator.clipboard.writeText(data.wifi.password || '')
+    .then(() => showToast('📋 Mot de passe copié !'))
+    .catch(() => showToast('❌ Impossible de copier'));
+}
+
+/* RULES */
+function renderRules() {
+  document.getElementById('rules-list').innerHTML = (data.rules || [])
+    .map(r => `<li class="rule-item"><span class="rule-icon">${r.icon}</span><span>${esc(r.text)}</span></li>`)
+    .join('');
+}
+
+/* APPLIANCES */
+function renderAppliances() {
+  document.getElementById('appliances-section').innerHTML = (data.appliances || []).map(a => `
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon sand">${a.icon}</div>
+        <div class="card-info">
+          <div class="card-title">${esc(a.name)}</div>
+          <div class="card-subtitle">${esc(a.subtitle || '')}</div>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          ${a.instructions ? `<p class="appliance-instructions">${esc(a.instructions)}</p>` : ''}
+          ${a.tips && a.tips.length ? `<ul class="tips-list">${a.tips.map(t=>`<li class="tip-item">${esc(t)}</li>`).join('')}</ul>` : ''}
+          ${a.manualUrl ? `<a href="${esc(a.manualUrl)}" target="_blank" rel="noopener" class="manual-btn">📄 Manuel officiel</a>` : ''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* CONTACTS */
+function renderContacts() {
+  document.getElementById('contacts-grid').innerHTML = (data.contacts || []).map(c => `
+    <div class="contact-card">
+      <div class="contact-icon">${c.icon}</div>
+      <div class="contact-name">${esc(c.name)}</div>
+      <a href="tel:${esc(c.phone)}" class="contact-phone">${esc(c.phone)}</a>
+      ${c.note ? `<div class="contact-note">${esc(c.note)}</div>` : ''}
+    </div>`).join('');
+}
+
+/* DISCOVERY */
+function renderDiscovery() {
+  const themes = (data.discovery && data.discovery.themes) || [];
+  document.getElementById('theme-filters').innerHTML = themes.map((t, i) => `
+    <button class="theme-pill ${i===0?'active':''}" onclick="filterTheme('${t.id}',this)">
+      <span class="theme-pill-icon">${t.icon}</span>
+      <span>${esc(t.name)}</span>
+    </button>`).join('');
+
+  document.getElementById('discovery-content').innerHTML = themes.map((t, i) => `
+    <div class="discovery-section ${i===0?'active':''}" id="disc-${t.id}">
+      <div class="discovery-items">
+        ${(t.items||[]).map(item => `
+          <div class="discovery-card">
+            <div class="discovery-card-header">
+              <div class="discovery-name">${esc(item.name)}</div>
+              ${item.mapUrl ? `<a href="${esc(item.mapUrl)}" target="_blank" rel="noopener" class="discovery-map-btn">📍 Maps</a>` : ''}
+            </div>
+            ${item.description ? `<p class="discovery-desc">${esc(item.description)}</p>` : ''}
+            ${item.tip ? `<div class="discovery-tip"><span class="discovery-tip-icon">✨</span>${esc(item.tip)}</div>` : ''}
+            ${item.tags&&item.tags.length ? `<div class="tags">${item.tags.map(tag=>`<span class="tag">${esc(tag)}</span>`).join('')}</div>` : ''}
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function filterTheme(themeId, btn) {
+  document.querySelectorAll('.theme-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.discovery-section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('disc-' + themeId);
+  if (el) el.classList.add('active');
+}
+
+function toggleCard(header) { header.closest('.card').classList.toggle('expanded'); }
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+/* ============================================================
+   ADMIN — AUTH
+   ============================================================ */
+document.getElementById('admin-trigger').addEventListener('click', function() {
+  document.getElementById('guest-view').style.display = 'none';
+  document.getElementById('admin-login').style.display = 'block';
+  document.getElementById('admin-password-input').value = '';
+  document.getElementById('login-error').style.display = 'none';
+  setTimeout(() => document.getElementById('admin-password-input').focus(), 150);
+});
+
+function checkAdminPass() {
+  const input = document.getElementById('admin-password-input').value;
+  if (input === ((data.property && data.property.adminPassword) || 'admin123')) {
+    document.getElementById('admin-login').style.display = 'none';
+    document.getElementById('admin-view').classList.add('active');
+    renderAdmin();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+    document.getElementById('admin-password-input').value = '';
+    document.getElementById('admin-password-input').focus();
+  }
+}
+
+function showGuest() {
+  document.getElementById('admin-view').classList.remove('active');
+  document.getElementById('admin-login').style.display = 'none';
+  document.getElementById('guest-view').style.display = 'block';
+  renderGuest();
+}
+
+/* ============================================================
+   ADMIN — NAV
+   ============================================================ */
+function showAdminPanel(panelId, btn) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + panelId).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+/* ============================================================
+   ADMIN — RENDER
+   ============================================================ */
+function renderAdmin() {
+  const p = data.property || {};
+  document.getElementById('dash-title').textContent = p.name || 'Tableau de bord';
+  document.getElementById('dash-sub').textContent = (p.address || '') || 'Gérez votre hébergement';
+
+  const themes = (data.discovery && data.discovery.themes) || [];
+  const totalItems = themes.reduce((acc, t) => acc + (t.items||[]).length, 0);
+  document.getElementById('dash-stats').innerHTML = [
+    { icon:'📋', value:(data.rules||[]).length, label:'Règles' },
+    { icon:'🔧', value:(data.appliances||[]).length, label:'Équipements' },
+    { icon:'📞', value:(data.contacts||[]).length, label:'Contacts' },
+    { icon:'🗺️', value:themes.length, label:'Thèmes' },
+    { icon:'📍', value:totalItems, label:'Lieux' }
+  ].map(s=>`
+    <div class="stat-card">
+      <div class="stat-icon">${s.icon}</div>
+      <div class="stat-value">${s.value}</div>
+      <div class="stat-label">${s.label}</div>
+    </div>`).join('');
+
+  document.getElementById('prop-name').value = p.name || '';
+  document.getElementById('prop-address').value = p.address || '';
+  document.getElementById('prop-tagline').value = p.tagline || '';
+  document.getElementById('prop-discover-sub').value = p.discoverSub || '';
+  document.getElementById('prop-alert').value = p.discoverAlert || '';
+  document.getElementById('wifi-network').value = (data.wifi||{}).network || '';
+  document.getElementById('wifi-pass').value = (data.wifi||{}).password || '';
+
+  renderRulesAdmin();
+  renderAppliancesAdmin();
+  renderContactsAdmin();
+  renderThemesAdmin();
+}
+
+/* --- RULES --- */
+function renderRulesAdmin() {
+  const list = document.getElementById('rules-admin-list');
+  list.innerHTML = (data.rules||[]).map(r => `
+    <div class="admin-list-item">
+      <span style="font-size:1.2rem">${r.icon}</span>
+      <div class="admin-list-item-content">
+        <div class="admin-list-item-name">${esc(r.text)}</div>
+      </div>
+      <div class="admin-list-actions">
+        <button class="btn btn-ghost btn-sm" onclick="editRule('${r.id}')">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteRule('${r.id}')">🗑️</button>
+      </div>
+    </div>`).join('') || '<div class="admin-empty">Aucune règle</div>';
+}
+
+function editRule(id) {
+  const r = (data.rules||[]).find(x=>x.id===id); if(!r) return;
+  document.getElementById('editing-rule-id').value = id;
+  document.getElementById('rule-icon').value = r.icon;
+  document.getElementById('rule-text').value = r.text;
+  document.getElementById('rule-form-title').textContent = '✏️ Modifier la règle';
+}
+
+function saveRule() {
+  const id = document.getElementById('editing-rule-id').value;
+  const icon = document.getElementById('rule-icon').value || '📌';
+  const text = document.getElementById('rule-text').value.trim();
+  if (!text) return;
+  if (id) {
+    const r = (data.rules||[]).find(x=>x.id===id);
+    if (r) { r.icon=icon; r.text=text; }
+  } else {
+    if (!data.rules) data.rules=[];
+    data.rules.push({ id:uid(), icon, text });
+  }
+  persist(); cancelEditRule(); renderRulesAdmin();
+}
+
+function deleteRule(id) {
+  if (!confirm('Supprimer cette règle ?')) return;
+  data.rules = (data.rules||[]).filter(x=>x.id!==id);
+  persist(); renderRulesAdmin();
+}
+
+function cancelEditRule() {
+  document.getElementById('editing-rule-id').value = '';
+  document.getElementById('rule-icon').value = '';
+  document.getElementById('rule-text').value = '';
+  document.getElementById('rule-form-title').textContent = '➕ Ajouter une règle';
+}
+
+/* --- APPLIANCES --- */
+function renderAppliancesAdmin() {
+  const list = document.getElementById('appliances-admin-list');
+  list.innerHTML = (data.appliances||[]).map(a => `
+    <div class="admin-list-item">
+      <span style="font-size:1.2rem">${a.icon}</span>
+      <div class="admin-list-item-content">
+        <div class="admin-list-item-name">${esc(a.name)}</div>
+        <div class="admin-list-item-sub">${esc(a.subtitle||'')}</div>
+      </div>
+      <div class="admin-list-actions">
+        <button class="btn btn-ghost btn-sm" onclick="editAppliance('${a.id}')">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteAppliance('${a.id}')">🗑️</button>
+      </div>
+    </div>`).join('') || '<div class="admin-empty">Aucun équipement</div>';
+}
+
+function editAppliance(id) {
+  const a = (data.appliances||[]).find(x=>x.id===id); if(!a) return;
+  document.getElementById('editing-appl-id').value = id;
+  document.getElementById('appl-icon').value = a.icon||'';
+  document.getElementById('appl-name').value = a.name||'';
+  document.getElementById('appl-subtitle').value = a.subtitle||'';
+  document.getElementById('appl-instructions').value = a.instructions||'';
+  document.getElementById('appl-tips').value = (a.tips||[]).join('\n');
+  document.getElementById('appl-manual').value = a.manualUrl||'';
+  document.getElementById('appl-form-title').textContent = "✏️ Modifier l'équipement";
+}
+
+function saveAppliance() {
+  const id = document.getElementById('editing-appl-id').value;
+  const name = document.getElementById('appl-name').value.trim();
+  if (!name) return;
+  const obj = {
+    icon: document.getElementById('appl-icon').value||'🔧', name,
+    subtitle: document.getElementById('appl-subtitle').value.trim(),
+    instructions: document.getElementById('appl-instructions').value.trim(),
+    tips: document.getElementById('appl-tips').value.split('\n').filter(t=>t.trim()),
+    manualUrl: document.getElementById('appl-manual').value.trim()
+  };
+  if (id) {
+    const i = (data.appliances||[]).findIndex(x=>x.id===id);
+    if (i>=0) data.appliances[i] = {...data.appliances[i], ...obj};
+  } else {
+    if (!data.appliances) data.appliances=[];
+    data.appliances.push({ id:uid(), ...obj });
+  }
+  persist(); cancelEditAppliance(); renderAppliancesAdmin();
+}
+
+function deleteAppliance(id) {
+  if (!confirm('Supprimer cet équipement ?')) return;
+  data.appliances = (data.appliances||[]).filter(x=>x.id!==id);
+  persist(); renderAppliancesAdmin();
+}
+
+function cancelEditAppliance() {
+  document.getElementById('editing-appl-id').value = '';
+  ['appl-icon','appl-name','appl-subtitle','appl-instructions','appl-tips','appl-manual']
+    .forEach(id => document.getElementById(id).value='');
+  document.getElementById('appl-form-title').textContent = '➕ Ajouter un équipement';
+}
+
+/* --- CONTACTS --- */
+function renderContactsAdmin() {
+  const list = document.getElementById('contacts-admin-list');
+  list.innerHTML = (data.contacts||[]).map(c => `
+    <div class="admin-list-item">
+      <span style="font-size:1.2rem">${c.icon}</span>
+      <div class="admin-list-item-content">
+        <div class="admin-list-item-name">${esc(c.name)}</div>
+        <div class="admin-list-item-sub">${esc(c.phone)}${c.note?' · '+esc(c.note):''}</div>
+      </div>
+      <div class="admin-list-actions">
+        <button class="btn btn-ghost btn-sm" onclick="editContact('${c.id}')">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteContact('${c.id}')">🗑️</button>
+      </div>
+    </div>`).join('') || '<div class="admin-empty">Aucun contact</div>';
+}
+
+function editContact(id) {
+  const c = (data.contacts||[]).find(x=>x.id===id); if(!c) return;
+  document.getElementById('editing-contact-id').value = id;
+  document.getElementById('contact-icon').value = c.icon||'';
+  document.getElementById('contact-name').value = c.name||'';
+  document.getElementById('contact-phone').value = c.phone||'';
+  document.getElementById('contact-note').value = c.note||'';
+  document.getElementById('contact-form-title').textContent = '✏️ Modifier le contact';
+}
+
+function saveContact() {
+  const id = document.getElementById('editing-contact-id').value;
+  const name = document.getElementById('contact-name').value.trim();
+  const phone = document.getElementById('contact-phone').value.trim();
+  if (!name||!phone) return;
+  const obj = {
+    icon: document.getElementById('contact-icon').value||'📞', name, phone,
+    note: document.getElementById('contact-note').value.trim()
+  };
+  if (id) {
+    const i = (data.contacts||[]).findIndex(x=>x.id===id);
+    if (i>=0) data.contacts[i] = {...data.contacts[i], ...obj};
+  } else {
+    if (!data.contacts) data.contacts=[];
+    data.contacts.push({ id:uid(), ...obj });
+  }
+  persist(); cancelEditContact(); renderContactsAdmin();
+}
+
+function deleteContact(id) {
+  if (!confirm('Supprimer ce contact ?')) return;
+  data.contacts = (data.contacts||[]).filter(x=>x.id!==id);
+  persist(); renderContactsAdmin();
+}
+
+function cancelEditContact() {
+  document.getElementById('editing-contact-id').value = '';
+  ['contact-icon','contact-name','contact-phone','contact-note']
+    .forEach(id => document.getElementById(id).value='');
+  document.getElementById('contact-form-title').textContent = '➕ Ajouter un contact';
+}
+
+/* --- THEMES --- */
+function renderThemesAdmin() {
+  const themes = (data.discovery&&data.discovery.themes)||[];
+  document.getElementById('themes-admin-list').innerHTML = themes.map(t => `
+    <div class="admin-list-item" style="${currentThemeId===t.id?'border-color:#3B82F6;background:rgba(59,130,246,0.07)':''}">
+      <span style="font-size:1.2rem">${t.icon}</span>
+      <div class="admin-list-item-content">
+        <div class="admin-list-item-name">${esc(t.name)}</div>
+        <div class="admin-list-item-sub">${(t.items||[]).length} lieu${(t.items||[]).length>1?'x':''}</div>
+      </div>
+      <div class="admin-list-actions">
+        <button class="btn btn-ghost btn-sm" onclick="selectTheme('${t.id}')">📋 Lieux</button>
+        <button class="btn btn-ghost btn-sm" onclick="editTheme('${t.id}')">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteTheme('${t.id}')">🗑️</button>
+      </div>
+    </div>`).join('') || '<div class="admin-empty">Aucun thème</div>';
+
+  if (currentThemeId) {
+    const theme = themes.find(t=>t.id===currentThemeId);
+    if (theme) renderItemsAdmin(theme);
+  }
+}
+
+function toggleThemeForm() {
+  document.getElementById('theme-form-card').classList.toggle('hidden');
+}
+
+function editTheme(id) {
+  const t = ((data.discovery&&data.discovery.themes)||[]).find(x=>x.id===id); if(!t) return;
+  document.getElementById('editing-theme-id').value = id;
+  document.getElementById('theme-icon').value = t.icon||'';
+  document.getElementById('theme-name').value = t.name||'';
+  document.getElementById('theme-form-title').textContent = '✏️ Modifier le thème';
+  document.getElementById('theme-form-card').classList.remove('hidden');
+}
+
+function saveTheme() {
+  const id = document.getElementById('editing-theme-id').value;
+  const icon = document.getElementById('theme-icon').value||'📍';
+  const name = document.getElementById('theme-name').value.trim();
+  if (!name) return;
+  if (!data.discovery) data.discovery={themes:[]};
+  if (!data.discovery.themes) data.discovery.themes=[];
+  if (id) {
+    const t = data.discovery.themes.find(x=>x.id===id);
+    if (t) { t.icon=icon; t.name=name; }
+  } else {
+    data.discovery.themes.push({ id:uid(), icon, name, items:[] });
+  }
+  persist(); cancelEditTheme(); renderThemesAdmin();
+}
+
+function deleteTheme(id) {
+  if (!confirm('Supprimer ce thème et tous ses lieux ?')) return;
+  data.discovery.themes = data.discovery.themes.filter(x=>x.id!==id);
+  if (currentThemeId===id) {
+    currentThemeId=null;
+    document.getElementById('items-admin-section').classList.add('hidden');
+  }
+  persist(); renderThemesAdmin();
+}
+
+function cancelEditTheme() {
+  document.getElementById('editing-theme-id').value='';
+  document.getElementById('theme-icon').value='';
+  document.getElementById('theme-name').value='';
+  document.getElementById('theme-form-title').textContent='➕ Ajouter un thème';
+  document.getElementById('theme-form-card').classList.add('hidden');
+}
+
+/* --- ITEMS --- */
+function selectTheme(themeId) {
+  currentThemeId = themeId;
+  const theme = ((data.discovery&&data.discovery.themes)||[]).find(t=>t.id===themeId);
+  if (!theme) return;
+  document.getElementById('items-admin-section').classList.remove('hidden');
+  document.getElementById('current-theme-label').textContent = theme.icon + ' ' + theme.name;
+  renderItemsAdmin(theme);
+  renderThemesAdmin();
+  setTimeout(() => document.getElementById('items-admin-section').scrollIntoView({behavior:'smooth'}), 50);
+}
+
+function renderItemsAdmin(theme) {
+  document.getElementById('items-admin-list').innerHTML = (theme.items||[]).map(item => `
+    <div class="admin-list-item">
+      <span style="font-size:1rem">📍</span>
+      <div class="admin-list-item-content">
+        <div class="admin-list-item-name">${esc(item.name)}</div>
+        <div class="admin-list-item-sub">${esc((item.description||'').substring(0,60))}${(item.description||'').length>60?'…':''}</div>
+      </div>
+      <div class="admin-list-actions">
+        <button class="btn btn-ghost btn-sm" onclick="editItem('${theme.id}','${item.id}')">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteItem('${theme.id}','${item.id}')">🗑️</button>
+      </div>
+    </div>`).join('') || '<div class="admin-empty">Aucun lieu dans ce thème</div>';
+}
+
+function toggleItemForm() {
+  document.getElementById('item-form-card').classList.toggle('hidden');
+  document.getElementById('editing-item-theme-id').value = currentThemeId||'';
+}
+
+function editItem(themeId, itemId) {
+  const theme = ((data.discovery&&data.discovery.themes)||[]).find(t=>t.id===themeId); if(!theme) return;
+  const item = (theme.items||[]).find(i=>i.id===itemId); if(!item) return;
+  document.getElementById('editing-item-theme-id').value = themeId;
+  document.getElementById('editing-item-id').value = itemId;
+  document.getElementById('item-name').value = item.name||'';
+  document.getElementById('item-desc').value = item.description||'';
+  document.getElementById('item-tip').value = item.tip||'';
+  document.getElementById('item-map').value = item.mapUrl||'';
+  document.getElementById('item-tags').value = (item.tags||[]).join(', ');
+  document.getElementById('item-form-title').textContent = '✏️ Modifier le lieu';
+  document.getElementById('item-form-card').classList.remove('hidden');
+}
+
+function saveItem() {
+  const themeId = document.getElementById('editing-item-theme-id').value;
+  const itemId = document.getElementById('editing-item-id').value;
+  const theme = ((data.discovery&&data.discovery.themes)||[]).find(t=>t.id===themeId); if(!theme) return;
+  const name = document.getElementById('item-name').value.trim(); if(!name) return;
+  const obj = {
+    name,
+    description: document.getElementById('item-desc').value.trim(),
+    tip: document.getElementById('item-tip').value.trim(),
+    mapUrl: document.getElementById('item-map').value.trim(),
+    tags: document.getElementById('item-tags').value.split(',').map(s=>s.trim()).filter(Boolean)
+  };
+  if (itemId) {
+    const i = (theme.items||[]).findIndex(x=>x.id===itemId);
+    if (i>=0) theme.items[i] = {...theme.items[i], ...obj};
+  } else {
+    if (!theme.items) theme.items=[];
+    theme.items.push({ id:uid(), ...obj });
+  }
+  persist(); cancelEditItem(); renderItemsAdmin(theme); renderThemesAdmin();
+}
+
+function deleteItem(themeId, itemId) {
+  if (!confirm('Supprimer ce lieu ?')) return;
+  const theme = ((data.discovery&&data.discovery.themes)||[]).find(t=>t.id===themeId); if(!theme) return;
+  theme.items = (theme.items||[]).filter(i=>i.id!==itemId);
+  persist(); renderItemsAdmin(theme); renderThemesAdmin();
+}
+
+function cancelEditItem() {
+  document.getElementById('editing-item-id').value='';
+  ['item-name','item-desc','item-tip','item-map','item-tags']
+    .forEach(id => document.getElementById(id).value='');
+  document.getElementById('item-form-title').textContent='➕ Ajouter un lieu';
+  document.getElementById('item-form-card').classList.add('hidden');
+}
+
+/* --- PROPERTY / WIFI SAVE --- */
+function saveProperty() {
+  if (!data.property) data.property={};
+  data.property.name = document.getElementById('prop-name').value.trim();
+  data.property.address = document.getElementById('prop-address').value.trim();
+  data.property.tagline = document.getElementById('prop-tagline').value.trim();
+  data.property.discoverSub = document.getElementById('prop-discover-sub').value.trim();
+  data.property.discoverAlert = document.getElementById('prop-alert').value.trim();
+  const np = document.getElementById('prop-newpass').value;
+  if (np) data.property.adminPassword = np;
+  persist();
+  document.getElementById('prop-newpass').value='';
+  document.getElementById('dash-title').textContent = data.property.name||'Tableau de bord';
+}
+
+function saveWifi() {
+  if (!data.wifi) data.wifi={};
+  data.wifi.network = document.getElementById('wifi-network').value.trim();
+  data.wifi.password = document.getElementById('wifi-pass').value.trim();
+  persist();
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function esc(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+init();
+</script>
+</body>
+</html>
