@@ -254,7 +254,8 @@
     }
     .signature-bg {
       position: absolute; inset: 0;
-      background: url('photos/ZR5I0971.JPG') center center / cover no-repeat;
+      background: url('photos/piscine-olivier.jpg') center center / auto 100% no-repeat;
+      background-color: #f2ede8;
     }
     .signature-overlay {
       position: absolute; inset: 0;
@@ -396,17 +397,57 @@
     .calendrier { padding: 100px 56px; background: var(--klein-deeper, #001260); }
     .calendrier-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
     .calendrier-inner h2 { margin-top: 12px; margin-bottom: 48px; }
-    .calendrier-wrap {
-      width: 100%; border: 1px solid rgba(255,255,255,0.1); overflow: hidden;
+    .cal-legend {
+      display: flex; gap: 32px; justify-content: center; margin-bottom: 36px; flex-wrap: wrap;
     }
-    .calendrier-wrap iframe {
-      width: 100%; height: 720px; border: none; display: block; background: white;
+    .cal-legend-item {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--sans); font-size: 11px; font-weight: 400;
+      letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55);
     }
-    .calendrier-note {
+    .cal-legend-dot { width: 14px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+    .cal-dot-free    { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); }
+    .cal-dot-booked  { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); }
+    .cal-dot-pending { background: rgba(196,168,130,0.5); border: 1px solid rgba(196,168,130,0.7); }
+    .cal-months {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .cal-month { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 24px 20px; }
+    .cal-month-name {
+      font-family: var(--serif); font-size: 18px; font-weight: 300; color: var(--white);
+      margin-bottom: 20px; letter-spacing: 0.05em;
+    }
+    .cal-week {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 2px;
+    }
+    .cal-day {
+      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      font-family: var(--sans); font-size: 11px; font-weight: 300;
+      color: rgba(255,255,255,0.4); border-radius: 2px;
+    }
+    .cal-day-head {
+      font-size: 9px; font-weight: 500; letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.25); text-transform: uppercase;
+    }
+    .cal-day.free {
+      background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9);
+      cursor: default;
+    }
+    .cal-day.booked {
+      background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.18);
+      text-decoration: line-through;
+    }
+    .cal-day.pending {
+      background: rgba(196,168,130,0.25); color: rgba(196,168,130,0.9);
+    }
+    .cal-day.today-mark { outline: 1px solid rgba(255,255,255,0.4); }
+    .cal-day.empty { background: none; }
+    .cal-note {
       font-family: var(--sans); font-size: 12px; font-weight: 300;
-      color: rgba(255,255,255,0.4); margin-top: 24px; line-height: 1.6;
+      color: rgba(255,255,255,0.35); margin-top: 32px; line-height: 1.7;
     }
-    .calendrier-note a { color: rgba(255,255,255,0.65); text-decoration: underline; }
+    @media (max-width: 1024px) { .cal-months { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .cal-months { grid-template-columns: 1fr; } }
 
     /* ─── TARIFS ─── */
     .tarifs { padding: 100px 56px; background: var(--klein-deep); }
@@ -655,7 +696,7 @@
 
   <!-- SIGNATURE POOL -->
   <div class="signature" aria-label="Piscine et espace extérieur de Villa Indigo">
-    <div class="signature-bg" role="img" aria-label="Vue extérieure de Villa Indigo — piscine chauffée depuis la terrasse, Sainte-Marie-de-Ré"></div>
+    <div class="signature-bg" role="img" aria-label="Piscine chauffée de Villa Indigo sous l'olivier — cour intérieure en pierres blanches, Sainte-Marie-de-Ré"></div>
     <div class="signature-overlay"></div>
     <div class="signature-content">
       <div class="signature-text">
@@ -736,12 +777,12 @@
       <div class="espace-card">
         <span class="espace-num">04</span>
         <h3>Chambre 3</h3>
-        <p>Chambre double avec placards intégrés. Lumineuse et calme. Idéale pour enfants ou invités. Pas de TV.</p>
+        <p>Chambre double avec placards intégrés. Lumineuse et calme. Idéale pour enfants ou invités.</p>
       </div>
       <div class="espace-card">
         <span class="espace-num">05</span>
         <h3>Bibliothèque & Bureau</h3>
-        <p>L'espace signature de la villa : entièrement habillée de bleu Klein, bibliothèque sur mesure et poignées laiton doré. Coin bureau avec écran et imprimante. Peut servir de chambre avec canapé-lit.</p>
+        <p>L'espace signature de la villa : entièrement habillée de bleu Klein, bibliothèque sur mesure et poignées laiton doré. Coin bureau avec écran et imprimante.</p>
       </div>
       <div class="espace-card">
         <span class="espace-num">06</span>
@@ -766,7 +807,7 @@
       <div class="equip-item"><div class="equip-dot"></div><span>Piscine chauffée privée</span></div>
       <div class="equip-item"><div class="equip-dot"></div><span>Cuisine d'été couverte & plancha</span></div>
       <div class="equip-item"><div class="equip-dot"></div><span>Cheminée à bois</span></div>
-      <div class="equip-item equip-fibre"><div class="equip-dot"></div><span>Internet fibre haut débit</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Internet fibre haut débit</span></div>
       <div class="equip-item"><div class="equip-dot"></div><span>Bureau avec écran et imprimante</span></div>
       <div class="equip-item"><div class="equip-dot"></div><span>Plaque induction</span></div>
       <div class="equip-item"><div class="equip-dot"></div><span>Four</span></div>
@@ -775,7 +816,7 @@
       <div class="equip-item"><div class="equip-dot"></div><span>Lave-linge</span></div>
       <div class="equip-item"><div class="equip-dot"></div><span>Sèche-linge</span></div>
       <div class="equip-item"><div class="equip-dot"></div><span>Réfrigérateur & congélateur</span></div>
-      <div class="equip-item"><div class="equip-dot"></div><span>TV chambre 1 & chambre 2</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>TV chambre 2</span></div>
       <div class="equip-item"><div class="equip-dot"></div><span>Draps & serviettes fournis</span></div>
       <div class="equip-item"><div class="equip-dot"></div><span>Salon de jardin & bain de soleil</span></div>
       <div class="equip-item"><div class="equip-dot"></div><span>Grand coussin de piscine</span></div>
@@ -795,9 +836,9 @@
           <li class="dist-item"><span>Plage des Gollandières</span><span>900 m · 10 min à pied</span></li>
           <li class="dist-item"><span>Commerces & marché</span><span>100 m · 2 min</span></li>
           <li class="dist-item"><span>Location de vélos</span><span>200 m · 3 min</span></li>
-          <li class="dist-item"><span>Saint-Martin-de-Ré</span><span>5 km · 15 min vélo</span></li>
-          <li class="dist-item"><span>Pont de l'Île de Ré</span><span>18 km · 20 min voiture</span></li>
-          <li class="dist-item"><span>La Rochelle</span><span>35 km · 45 min voiture</span></li>
+          <li class="dist-item"><span>Saint-Martin-de-Ré</span><span>8 km · 25 min vélo</span></li>
+          <li class="dist-item"><span>Pont de l'Île de Ré</span><span>7 km · 10 min voiture</span></li>
+          <li class="dist-item"><span>La Rochelle</span><span>16 km · 30 min voiture</span></li>
         </ul>
       </div>
       <div>
@@ -813,16 +854,15 @@
   <!-- CALENDRIER -->
   <section class="calendrier" id="calendrier" aria-label="Calendrier de disponibilités Villa Indigo">
     <div class="calendrier-inner">
-      <span class="section-label">Disponibilités en temps réel</span>
-      <h2>Calendrier<br><em>&amp; réservation</em></h2>
-      <div class="calendrier-wrap">
-        <iframe
-          src="https://www.iledereloc.com/maison-location.php?id=8580"
-          title="Calendrier de disponibilités Villa Indigo — Île de Ré Loc"
-          loading="lazy">
-        </iframe>
+      <span class="section-label">Saison 2025 · 2026</span>
+      <h2>Disponibilités<br><em>&amp; réservation</em></h2>
+      <div class="cal-legend">
+        <div class="cal-legend-item"><div class="cal-legend-dot cal-dot-free"></div>Disponible</div>
+        <div class="cal-legend-item"><div class="cal-legend-dot cal-dot-booked"></div>Réservé</div>
+        <div class="cal-legend-item"><div class="cal-legend-dot cal-dot-pending"></div>En option</div>
       </div>
-      <p class="calendrier-note">Disponibilités synchronisées avec Île de Ré Loc. Pour réserver directement auprès du propriétaire : <a href="#contact">formulaire de contact</a>.</p>
+      <div class="cal-months" id="calContainer"></div>
+      <p class="cal-note">Arrivée le samedi · Durée minimale 1 semaine · Pour toute demande : <a href="#contact" style="color:rgba(255,255,255,0.65);text-decoration:underline">formulaire de contact</a>.</p>
     </div>
   </section>
 
@@ -981,6 +1021,106 @@
       if (e.key==='ArrowLeft') prevLb();
       if (e.key==='ArrowRight') nextLb();
     });
+
+    /* ─── CALENDRIER DISPONIBILITÉS ─── */
+    // ══════════════════════════════════════════════════════════
+    // MISE À JOUR DES DISPONIBILITÉS : modifiez BOOKED_WEEKS
+    // Format : 'YYYY-MM-DD' = samedi de début de semaine
+    // Status : 'booked' = réservé | 'pending' = en option
+    // ══════════════════════════════════════════════════════════
+    const BOOKED_WEEKS = {
+      // 2025
+      '2025-07-05': 'booked',
+      '2025-07-12': 'booked',
+      '2025-07-19': 'booked',
+      '2025-07-26': 'booked',
+      '2025-08-02': 'booked',
+      '2025-08-09': 'booked',
+      '2025-08-16': 'pending',
+      '2025-08-23': 'booked',
+      // 2026 — à compléter
+    };
+
+    (function buildCal() {
+      const container = document.getElementById('calContainer');
+      if (!container) return;
+      const jours = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+      const moisFr = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+
+      // Months to display: juin 2025 → mars 2026
+      const months = [];
+      for (let y = 2025, m = 5; months.length < 9; ) {
+        months.push([y, m]);
+        m++; if (m > 11) { m = 0; y++; }
+      }
+
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      function saturdayKey(d) {
+        const dt = new Date(d);
+        dt.setHours(0,0,0,0);
+        const day = dt.getDay(); // 0=Sun
+        const diff = (day === 6) ? 0 : (day === 0 ? -1 : -(day+1));
+        dt.setDate(dt.getDate() + diff);
+        return dt.toISOString().slice(0,10);
+      }
+
+      function getStatus(d) {
+        const k = saturdayKey(d);
+        return BOOKED_WEEKS[k] || 'free';
+      }
+
+      months.forEach(([year, month]) => {
+        const div = document.createElement('div');
+        div.className = 'cal-month';
+        div.innerHTML = `<div class="cal-month-name">${moisFr[month]} ${year}</div>`;
+
+        // Header
+        const hdr = document.createElement('div');
+        hdr.className = 'cal-week';
+        jours.forEach(j => {
+          const d = document.createElement('div');
+          d.className = 'cal-day cal-day-head';
+          d.textContent = j;
+          hdr.appendChild(d);
+        });
+        div.appendChild(hdr);
+
+        const first = new Date(year, month, 1);
+        // Monday=0 offset
+        let startOffset = (first.getDay() + 6) % 7;
+
+        const daysInMonth = new Date(year, month+1, 0).getDate();
+        let dayCount = 0;
+        let week = null;
+
+        const totalCells = startOffset + daysInMonth;
+        const totalWeeks = Math.ceil(totalCells / 7);
+
+        for (let w = 0; w < totalWeeks; w++) {
+          week = document.createElement('div');
+          week.className = 'cal-week';
+          for (let d = 0; d < 7; d++) {
+            const cell = document.createElement('div');
+            cell.className = 'cal-day';
+            const dayNum = w*7 + d - startOffset + 1;
+            if (dayNum < 1 || dayNum > daysInMonth) {
+              cell.classList.add('empty');
+            } else {
+              const date = new Date(year, month, dayNum);
+              cell.textContent = dayNum;
+              const status = getStatus(date);
+              cell.classList.add(status);
+              if (date.getTime() === today.getTime()) cell.classList.add('today-mark');
+            }
+            week.appendChild(cell);
+          }
+          div.appendChild(week);
+        }
+        container.appendChild(div);
+      });
+    })();
 
     /* ─── FORMULAIRE DE CONTACT ─── */
     document.getElementById('contactForm').addEventListener('submit', function(e) {
