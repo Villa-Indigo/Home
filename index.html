@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ═══ SEO PRIMAIRE ═══ -->
+  <title>Villa Indigo — Location Île de Ré | Piscine Chauffée · Sainte-Marie-de-Ré</title>
+  <meta name="description" content="Villa Indigo — maison d'architecte avec piscine chauffée privée au cœur de Sainte-Marie-de-Ré, Île de Ré. 6 personnes · 3 chambres · 130 m². Plage à 900 m. Meublé tourisme 4 étoiles.">
+  <meta name="keywords" content="villa indigo île de ré, villa indigo sainte-marie-de-ré, location villa île de ré piscine, maison location sainte-marie-de-ré, villa ile de re 6 personnes, location ile de re avec piscine, villa indigo ile de re location, location luxe ile de re">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://villa-indigo.github.io/Home/">
+
+  <!-- ═══ OPEN GRAPH ═══ -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Villa Indigo — Île de Ré">
+  <meta property="og:description" content="Maison d'architecte avec piscine chauffée privée au cœur de Sainte-Marie-de-Ré. 6 personnes · 3 chambres · 130 m².">
+  <meta property="og:url" content="https://villa-indigo.github.io/Home/">
+  <meta property="og:image" content="https://villa-indigo.github.io/Home/photos/ZR5I0974.JPG">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Villa Indigo — Île de Ré">
+  <meta name="twitter:description" content="Maison d'architecte avec piscine chauffée au cœur de Sainte-Marie-de-Ré.">
+  <meta name="twitter:image" content="https://villa-indigo.github.io/Home/photos/ZR5I0974.JPG">
+
+  <!-- ═══ SCHEMA.ORG ═══ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Villa Indigo",
+    "alternateName": "Villa Indigo Île de Ré",
+    "description": "Maison d'architecte avec piscine chauffée privée au cœur de Sainte-Marie-de-Ré, Île de Ré. 6 personnes, 3 chambres, 130 m².",
+    "url": "https://villa-indigo.github.io/Home/",
+    "image": ["https://villa-indigo.github.io/Home/photos/ZR5I0974.JPG","https://villa-indigo.github.io/Home/photos/ZR5I0941.JPG","https://villa-indigo.github.io/Home/photos/ZR5I0943.JPG"],
+    "address": {"@type": "PostalAddress","streetAddress": "40 rue du 14 juillet","addressLocality": "Sainte-Marie-de-Ré","postalCode": "17740","addressRegion": "Charente-Maritime","addressCountry": "FR"},
+    "geo": {"@type": "GeoCoordinates","latitude": 46.152912,"longitude": -1.314140},
+    "telephone": "+33619051905",
+    "amenityFeature": [
+      {"@type":"LocationFeatureSpecification","name":"Piscine privée chauffée","value":true},
+      {"@type":"LocationFeatureSpecification","name":"WiFi","value":true},
+      {"@type":"LocationFeatureSpecification","name":"Cuisine d'été et plancha","value":true},
+      {"@type":"LocationFeatureSpecification","name":"Cheminée","value":true}
+    ],
+    "numberOfRooms": 3,
+    "occupancy": {"@type":"QuantitativeValue","maxValue":6},
+    "floorSize": {"@type":"QuantitativeValue","value":130,"unitCode":"MTK"},
+    "starRating": {"@type":"Rating","ratingValue":"4","bestRating":"5"},
+    "priceRange": "€€€"
+  }
+  </script>
+
+  <!-- ═══ GOOGLE FONTS ═══ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --klein:        #002FA7;
+      --klein-mid:    #1A45B8;
+      --klein-light:  #1E3DC4;
+      --klein-deep:   #001F7A;
+      --klein-darker: #001260;
+      --white:        #FFFFFF;
+      --dark:         #161616;
+      --mid:          #575750;
+      --light:        #AEACA6;
+      --border:       #DDD9CF;
+      --gold:         #C4A882;
+      --serif: 'Cormorant Garamond', 'Georgia', serif;
+      --sans: 'Montserrat', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--dark);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ─── NAVIGATION ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 56px;
+      transition: all 0.5s cubic-bezier(.4,0,.2,1);
+    }
+    nav.scrolled {
+      padding: 16px 56px;
+      background: rgba(0,47,167,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 20px; font-weight: 400;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--white); text-decoration: none;
+      transition: color 0.4s;
+    }
+    nav.scrolled .nav-logo { color: var(--white); }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: var(--sans); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      text-decoration: none; color: rgba(255,255,255,0.78);
+      transition: color 0.3s;
+    }
+    nav.scrolled .nav-links a { color: rgba(255,255,255,0.72); }
+    .nav-links a:hover, nav.scrolled .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      border: 1px solid rgba(255,255,255,0.5);
+      padding: 10px 24px !important; color: white !important;
+    }
+    nav.scrolled .nav-cta { border-color: rgba(255,255,255,0.5); color: var(--white) !important; }
+    nav.scrolled .nav-cta:hover { background: rgba(255,255,255,0.15); border-color: white; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; height: 100svh; min-height: 640px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('photos/ZR5I0974.JPG') center 60% / cover no-repeat;
+      animation: heroZoom 10s ease-out forwards;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.06); }
+      to   { transform: scale(1.0); }
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(170deg,rgba(0,0,0,0.12) 0%,rgba(0,0,0,0.42) 55%,rgba(0,0,0,0.65) 100%);
+    }
+    .hero-content {
+      position: relative; text-align: center;
+      color: var(--white); padding: 0 24px;
+      animation: fadeUp 1.2s 0.3s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(28px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .hero-eyebrow {
+      font-family: var(--sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); margin-bottom: 24px;
+    }
+    h1.hero-title {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(64px, 10vw, 120px);
+      letter-spacing: 0.06em; line-height: 0.95;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-family: var(--serif); font-style: italic;
+      font-size: clamp(16px, 2vw, 22px); font-weight: 300;
+      letter-spacing: 0.08em; color: rgba(255,255,255,0.72);
+      margin-bottom: 48px;
+    }
+    .hero-cta {
+      display: inline-block; padding: 16px 44px;
+      border: 1px solid rgba(255,255,255,0.65);
+      font-family: var(--sans); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--white); text-decoration: none;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .hero-cta:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.9); }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      color: rgba(255,255,255,0.45); font-family: var(--sans);
+      font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+      animation: scrollPulse 3s infinite;
+    }
+    .hero-scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent); }
+    @keyframes scrollPulse {
+      0%,100% { opacity:0.45; transform:translateX(-50%) translateY(0); }
+      50%  { opacity:0.7; transform:translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── STATS STRIP ─── */
+    .strip { display: flex; background: var(--klein-deeper, #001260); }
+    .strip-item {
+      flex: 1; padding: 30px 16px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .strip-item:last-child { border-right: none; }
+    .strip-num {
+      font-family: var(--serif); font-size: 32px; font-weight: 300;
+      color: var(--white); display: block; line-height: 1;
+    }
+    .strip-label {
+      font-family: var(--sans); font-size: 9px; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); margin-top: 6px; display: block;
+    }
+
+    /* ─── SECTION HELPERS ─── */
+    .section-label {
+      display: block; font-family: var(--sans); font-size: 9px; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45); margin-bottom: 20px;
+    }
+    /* Section label sur fond blanc (galerie, SEO) */
+    .gallery .section-label, .seo-block .section-label { color: var(--klein); }
+    h2 {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(36px, 4.5vw, 60px); line-height: 1.1; color: var(--white);
+    }
+    h2 em { font-style: italic; font-weight: 300; }
+    /* h2 sur fond blanc */
+    .gallery h2, .seo-inner h2 { color: var(--dark); }
+
+    /* ─── INTRO ─── */
+    .intro { display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; }
+    .intro-img-wrap { overflow: hidden; }
+    .intro-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.8s cubic-bezier(.25,.46,.45,.94);
+    }
+    .intro-img-wrap:hover img { transform: scale(1.03); }
+    .intro-text {
+      padding: 80px 72px; background: var(--klein);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .intro-text p {
+      font-family: var(--serif); font-size: 19px; font-weight: 300;
+      line-height: 1.75; color: rgba(255,255,255,0.72); margin-bottom: 20px;
+    }
+    .intro-rule { width: 44px; height: 1px; background: rgba(255,255,255,0.3); margin: 32px 0; }
+    .intro-facts { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 10px; }
+    .intro-facts li {
+      display: flex; align-items: center; gap: 14px;
+      font-family: var(--sans); font-size: 12px; font-weight: 400;
+      letter-spacing: 0.05em; color: rgba(255,255,255,0.88);
+    }
+    .intro-facts li::before { content:''; display:block; width:20px; height:1px; background:rgba(255,255,255,0.35); flex-shrink:0; }
+
+    /* ─── SIGNATURE POOL ─── */
+    .signature {
+      position: relative; height: 85vh; min-height: 560px; overflow: hidden;
+    }
+    .signature-bg {
+      position: absolute; inset: 0;
+      background: url('photos/ZR5I0960.JPG') center center / cover no-repeat;
+    }
+    .signature-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right,rgba(0,0,0,0.65) 0%,rgba(0,0,0,0.3) 50%,rgba(0,0,0,0.05) 100%);
+    }
+    .signature-content {
+      position: relative; height: 100%;
+      display: flex; align-items: center; padding: 0 72px;
+    }
+    .signature-text { max-width: 440px; color: var(--white); }
+    .signature-text .section-label { color: rgba(255,255,255,0.5); }
+    .signature-text h2 { color: var(--white); margin-bottom: 24px; }
+    .signature-text p {
+      font-family: var(--serif); font-size: 18px; font-weight: 300;
+      line-height: 1.75; color: rgba(255,255,255,0.75); margin-bottom: 36px;
+    }
+    .btn-ghost {
+      display: inline-block; padding: 15px 36px;
+      border: 1px solid rgba(255,255,255,0.5); color: var(--white);
+      font-family: var(--sans); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.9); }
+
+    /* ─── GALLERY ÉDITORIALE ─── */
+    .gallery { background: var(--white); padding: 100px 56px; }
+    .gallery-header { text-align: center; margin-bottom: 64px; }
+    .gallery-header h2 { margin-top: 12px; }
+    .gallery-editorial {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 240px;
+      gap: 6px;
+    }
+    .ge-1  { grid-column: 1/8;  grid-row: 1/3; }
+    .ge-2  { grid-column: 8/13; grid-row: 1; }
+    .ge-3  { grid-column: 8/13; grid-row: 2; }
+    .ge-4  { grid-column: 1/5;  grid-row: 3; }
+    .ge-5  { grid-column: 5/9;  grid-row: 3; }
+    .ge-6  { grid-column: 9/13; grid-row: 3; }
+    .ge-7  { grid-column: 1/5;  grid-row: 4/6; }
+    .ge-8  { grid-column: 5/9;  grid-row: 4; }
+    .ge-9  { grid-column: 9/13; grid-row: 4; }
+    .ge-10 { grid-column: 5/9;  grid-row: 5; }
+    .ge-11 { grid-column: 9/13; grid-row: 5; }
+    .ge-12 { grid-column: 1/5;  grid-row: 6; }
+    .ge-13 { grid-column: 5/9;  grid-row: 6; }
+    .ge-14 { grid-column: 9/13; grid-row: 6; }
+    .gallery-editorial > div { overflow: hidden; cursor: pointer; }
+    .gallery-editorial > div img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.7s cubic-bezier(.25,.46,.45,.94);
+    }
+    .gallery-editorial > div:hover img { transform: scale(1.05); }
+
+    /* ─── SIGNATURE BLUE ─── */
+    .signature-blue { display: grid; grid-template-columns: 1fr 1fr; background: var(--klein); }
+    .sb-img { overflow: hidden; }
+    .sb-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .sb-text {
+      padding: 100px 80px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .sb-text .section-label { color: rgba(255,255,255,0.4); }
+    .sb-text h2 { color: var(--white); margin-bottom: 28px; }
+    .sb-text p {
+      font-family: var(--serif); font-size: 19px; font-weight: 300;
+      line-height: 1.75; color: rgba(255,255,255,0.72);
+    }
+
+    /* ─── ESPACES ─── */
+    .espaces { padding: 100px 56px; background: var(--klein-deep); }
+    .espaces-header { text-align: center; margin-bottom: 72px; }
+    .espaces-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; max-width: 1200px; margin: 0 auto;
+    }
+    .espace-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 48px 36px;
+    }
+    .espace-num {
+      font-family: var(--serif); font-size: 48px; font-weight: 300;
+      color: rgba(255,255,255,0.1); line-height: 1; margin-bottom: 24px; display: block;
+    }
+    .espace-card h3 {
+      font-family: var(--serif); font-size: 22px; font-weight: 400;
+      margin-bottom: 14px; color: var(--white);
+    }
+    .espace-card p {
+      font-family: var(--sans); font-size: 13px; font-weight: 300;
+      line-height: 1.8; color: rgba(255,255,255,0.6);
+    }
+
+    /* ─── EQUIPEMENTS ─── */
+    .equipements { background: var(--klein-darker); padding: 100px 56px; }
+    .equip-header { max-width: 1200px; margin: 0 auto 64px; }
+    .equip-header .section-label { color: rgba(255,255,255,0.3); }
+    .equip-header h2 { color: var(--white); }
+    .equip-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .equip-item {
+      padding: 32px 24px; border-right: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .equip-item:nth-child(4n) { border-right: none; }
+    .equip-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); flex-shrink: 0; }
+    .equip-item span {
+      font-family: var(--sans); font-size: 12px; font-weight: 300;
+      letter-spacing: 0.05em; color: rgba(255,255,255,0.65);
+    }
+
+    /* ─── SITUATION ─── */
+    .situation { padding: 100px 56px; background: var(--klein); }
+    .situation-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+    }
+    .situation-map { width: 100%; aspect-ratio: 4/3; border: none; display: block; opacity: 0.9; }
+    .dist-list { list-style: none; margin-top: 32px; }
+    .dist-item {
+      display: flex; justify-content: space-between;
+      padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-family: var(--sans); font-size: 13px;
+    }
+    .dist-item:first-child { border-top: 1px solid rgba(255,255,255,0.12); }
+    .dist-item span:first-child { color: rgba(255,255,255,0.75); font-weight: 300; }
+    .dist-item span:last-child  { color: var(--gold); font-weight: 500; letter-spacing: 0.04em; }
+
+    /* ─── TARIFS ─── */
+    .tarifs { padding: 100px 56px; background: var(--klein-deep); }
+    .tarifs-inner { max-width: 820px; margin: 0 auto; text-align: center; }
+    .tarifs-inner h2 { margin-top: 12px; margin-bottom: 48px; }
+    .prix-display { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin-bottom: 56px; }
+    .prix-chiffre { font-family: var(--serif); font-size: 88px; font-weight: 300; color: var(--white); line-height: 1; }
+    .prix-unite { font-family: var(--serif); font-size: 22px; font-weight: 300; color: rgba(255,255,255,0.45); }
+    .tarifs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 56px; }
+    .tarif-cell { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.08); padding: 28px; text-align: left; }
+    .tarif-cell-label {
+      font-family: var(--sans); font-size: 9px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-bottom: 10px; display: block;
+    }
+    .tarif-cell-val { font-family: var(--serif); font-size: 18px; font-weight: 400; color: var(--white); }
+    .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+    .btn-primary {
+      display: inline-block; padding: 18px 52px;
+      background: var(--white); color: var(--klein);
+      font-family: var(--sans); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.3s, color 0.3s;
+    }
+    .btn-primary:hover { background: rgba(255,255,255,0.88); }
+    .btn-outline {
+      display: inline-block; padding: 18px 52px;
+      border: 1px solid rgba(255,255,255,0.5); color: var(--white);
+      font-family: var(--sans); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+    /* ─── QUOTE ─── */
+    .quote-block { padding: 100px 56px; background: var(--klein-darker); text-align: center; }
+    .quote-mark {
+      font-family: var(--serif); font-size: 80px; font-weight: 300;
+      color: rgba(255,255,255,0.1); line-height: 0.4; display: block; margin-bottom: 20px;
+    }
+    .quote-text {
+      font-family: var(--serif); font-style: italic; font-weight: 300;
+      font-size: clamp(22px, 3vw, 36px);
+      color: var(--white); line-height: 1.5; max-width: 800px; margin: 0 auto;
+    }
+    .quote-attr {
+      font-family: var(--sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-top: 28px; display: block;
+    }
+
+    /* ─── SEO TEXT ─── */
+    .seo-block { padding: 72px 56px; background: var(--white); }
+    .seo-inner { max-width: 760px; margin: 0 auto; }
+    .seo-inner h2 { font-size: 26px; margin-bottom: 24px; color: var(--dark); }
+    .seo-inner p {
+      font-family: var(--sans); font-size: 14px; font-weight: 300;
+      line-height: 1.85; color: var(--mid); margin-bottom: 16px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--klein-darker); color: rgba(255,255,255,0.4); padding: 72px 56px 40px; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 64px;
+      padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-logo {
+      font-family: var(--serif); font-size: 26px; font-weight: 300;
+      color: var(--white); letter-spacing: 0.1em; text-transform: uppercase;
+      display: block; margin-bottom: 16px;
+    }
+    .footer-tagline {
+      font-family: var(--serif); font-style: italic; font-weight: 300;
+      font-size: 16px; color: rgba(255,255,255,0.3); line-height: 1.5;
+    }
+    .footer-klein-stripe { width: 32px; height: 2px; background: var(--klein); margin: 24px 0; }
+    footer h4 {
+      font-family: var(--sans); font-size: 9px; font-weight: 500;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: rgba(255,255,255,0.25); margin-bottom: 20px;
+    }
+    footer a, footer p {
+      display: block; font-family: var(--sans); font-size: 13px; font-weight: 300;
+      line-height: 2.2; color: rgba(255,255,255,0.45); text-decoration: none;
+    }
+    footer a:hover { color: var(--white); }
+    .footer-bottom {
+      padding-top: 28px; display: flex; justify-content: space-between;
+      font-family: var(--sans); font-size: 11px; font-weight: 300;
+      color: rgba(255,255,255,0.2); letter-spacing: 0.03em;
+    }
+
+    /* ─── LIGHTBOX ─── */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,0.96); align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 90vh; object-fit: contain; }
+    .lb-close, .lb-prev, .lb-next {
+      position: absolute; background: none; border: none;
+      color: rgba(255,255,255,0.6); cursor: pointer; transition: color 0.2s;
+    }
+    .lb-close:hover, .lb-prev:hover, .lb-next:hover { color: var(--white); }
+    .lb-close { top: 24px; right: 32px; font-size: 28px; }
+    .lb-prev  { left: 24px; top: 50%; transform: translateY(-50%); font-size: 44px; padding: 16px; }
+    .lb-next  { right: 24px; top: 50%; transform: translateY(-50%); font-size: 44px; padding: 16px; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      nav { padding: 18px 32px; }
+      nav.scrolled { padding: 14px 32px; }
+      .intro { grid-template-columns: 1fr; }
+      .intro-img-wrap { height: 420px; }
+      .intro-text { padding: 56px 40px; }
+      .signature-blue { grid-template-columns: 1fr; }
+      .sb-img { height: 420px; }
+      .sb-text { padding: 64px 40px; }
+      .situation-inner { grid-template-columns: 1fr; gap: 48px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .gallery-editorial { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 220px; }
+      .gallery-editorial > div { grid-column: unset !important; grid-row: unset !important; }
+    }
+    @media (max-width: 768px) {
+      nav .nav-links { display: none; }
+      nav { padding: 16px 20px; }
+      nav.scrolled { padding: 14px 20px; }
+      .strip { flex-wrap: wrap; }
+      .strip-item { flex: 1 1 33%; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .gallery, .espaces, .tarifs, .situation, .equipements, .seo-block, .quote-block { padding: 72px 20px; }
+      .signature-content { padding: 0 24px; }
+      .espaces-grid { grid-template-columns: 1fr; }
+      .equip-grid { grid-template-columns: repeat(2, 1fr); }
+      .tarifs-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+      .gallery-editorial { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+      .prix-chiffre { font-size: 64px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav" role="navigation" aria-label="Navigation principale">
+    <a href="#" class="nav-logo" aria-label="Villa Indigo — accueil">Villa Indigo</a>
+    <ul class="nav-links">
+      <li><a href="#galerie">Photos</a></li>
+      <li><a href="#espaces">La Villa</a></li>
+      <li><a href="#situation">Situation</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="https://www.iledereloc.com/maison-location.php?id=8580" target="_blank" rel="noopener" class="nav-cta">Réserver</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Villa Indigo — vue de la piscine">
+    <div class="hero-bg" role="img" aria-label="Piscine chauffée privée de Villa Indigo, Sainte-Marie-de-Ré, Île de Ré"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Sainte-Marie-de-Ré · Île de Ré</p>
+      <h1 class="hero-title">Villa Indigo</h1>
+      <p class="hero-sub">Maison d'architecte avec piscine chauffée privée</p>
+      <a href="#galerie" class="hero-cta">Découvrir la villa</a>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip" role="list" aria-label="Caractéristiques">
+    <div class="strip-item" role="listitem"><span class="strip-num">6</span><span class="strip-label">Personnes</span></div>
+    <div class="strip-item" role="listitem"><span class="strip-num">3</span><span class="strip-label">Chambres</span></div>
+    <div class="strip-item" role="listitem"><span class="strip-num">130</span><span class="strip-label">m²</span></div>
+    <div class="strip-item" role="listitem"><span class="strip-num">★★★★</span><span class="strip-label">Meublé tourisme</span></div>
+    <div class="strip-item" role="listitem"><span class="strip-num">900</span><span class="strip-label">m · Plage</span></div>
+  </div>
+
+  <!-- INTRO -->
+  <section id="villa" aria-label="Présentation de Villa Indigo">
+    <div class="intro">
+      <div class="intro-img-wrap">
+        <img src="photos/ZR5I0941.JPG" alt="Cuisine ouverte de Villa Indigo — îlot en marbre, suspensions design Secto, Sainte-Marie-de-Ré" loading="lazy"/>
+      </div>
+      <div class="intro-text">
+        <span class="section-label">Villa Indigo — Île de Ré</span>
+        <h2>Charme charentais<br><em>&amp; design contemporain</em></h2>
+        <div class="intro-rule"></div>
+        <p>Au cœur du village de Sainte-Marie-de-Ré, Villa Indigo réunit ce que l'île a de plus rare : l'authenticité d'une maison de village en pierre, rénovée avec un soin extrême du détail.</p>
+        <p>Des espaces lumineux et généreux, une cuisine haut de gamme avec îlot en marbre, trois chambres confortables — dont une suite parentale — et un extérieur pensé pour profiter du soleil de Ré : terrasse bois, piscine chauffée, cuisine d'été avec plancha.</p>
+        <ul class="intro-facts">
+          <li>Meublé de tourisme classé 4 étoiles</li>
+          <li>Piscine chauffée privée (2,5 × 4 m)</li>
+          <li>Suite parentale — baignoire & douche</li>
+          <li>Cuisine équipée haut de gamme (Smeg · Novy)</li>
+          <li>Cuisine d'été · Plancha · Terrasse en bois</li>
+          <li>Draps fournis · Wifi inclus</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE POOL -->
+  <div class="signature" aria-label="Piscine et espace extérieur de Villa Indigo">
+    <div class="signature-bg" role="img" aria-label="Extérieur de Villa Indigo — terrasse et piscine chauffée"></div>
+    <div class="signature-overlay"></div>
+    <div class="signature-content">
+      <div class="signature-text">
+        <span class="section-label">Piscine chauffée privée</span>
+        <h2>L'âme de <em>la maison</em></h2>
+        <p>Au cœur de la cour en pierres, la piscine chauffée (2,5 × 4 m) et sa cuisine d'été couverte — plancha à gaz, réfrigérateur, plan de travail en bois — transforment les soirées d'été en tableaux méditerranéens.</p>
+        <a href="#tarifs" class="btn-ghost">Vérifier les disponibilités</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALERIE ÉDITORIALE -->
+  <section class="gallery" id="galerie" aria-label="Galerie photos Villa Indigo">
+    <div class="gallery-header">
+      <span class="section-label">Galerie</span>
+      <h2>La villa <em>en images</em></h2>
+    </div>
+    <div class="gallery-editorial" id="gallGrid">
+      <div class="ge-1" onclick="openLb(0)"><img src="photos/ZR5I0974.JPG" alt="Vue plongeante piscine chauffée Villa Indigo" loading="lazy"></div>
+      <div class="ge-2" onclick="openLb(1)"><img src="photos/ZR5I0935.JPG" alt="Salon avec cheminée et vue sur patio" loading="lazy"></div>
+      <div class="ge-3" onclick="openLb(2)"><img src="photos/ZR5I0938.JPG" alt="Séjour lumineux de Villa Indigo" loading="lazy"></div>
+      <div class="ge-4" onclick="openLb(3)"><img src="photos/ZR5I0943.JPG" alt="Bibliothèque Klein blue de Villa Indigo" loading="lazy"></div>
+      <div class="ge-5" onclick="openLb(4)"><img src="photos/ZR5I0966.JPG" alt="Extérieur de Villa Indigo" loading="lazy"></div>
+      <div class="ge-6" onclick="openLb(5)"><img src="photos/ZR5I0968.JPG" alt="Terrasse et façade bois de Villa Indigo" loading="lazy"></div>
+      <div class="ge-7" onclick="openLb(6)"><img src="photos/ZR5I0941.JPG" alt="Cuisine design avec îlot en marbre — Villa Indigo" loading="lazy"></div>
+      <div class="ge-8" onclick="openLb(7)"><img src="photos/ZR5I0945.JPG" alt="Espace intérieur Villa Indigo" loading="lazy"></div>
+      <div class="ge-9" onclick="openLb(8)"><img src="photos/ZR5I0947.JPG" alt="Chambre de Villa Indigo" loading="lazy"></div>
+      <div class="ge-10" onclick="openLb(9)"><img src="photos/ZR5I0948.JPG" alt="Chambre double Villa Indigo" loading="lazy"></div>
+      <div class="ge-11" onclick="openLb(10)"><img src="photos/ZR5I0951.JPG" alt="Suite parentale Villa Indigo" loading="lazy"></div>
+      <div class="ge-12" onclick="openLb(11)"><img src="photos/ZR5I0959.JPG" alt="Terrasse bois avec salon de jardin" loading="lazy"></div>
+      <div class="ge-13" onclick="openLb(12)"><img src="photos/ZR5I0971.JPG" alt="Piscine chauffée depuis la terrasse" loading="lazy"></div>
+      <div class="ge-14" onclick="openLb(13)"><img src="photos/ZR5I0972.JPG" alt="Vue extérieure et piscine Villa Indigo" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse photos">
+    <button class="lb-close" onclick="closeLb()" aria-label="Fermer">✕</button>
+    <button class="lb-prev" onclick="prevLb()" aria-label="Précédente">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-next" onclick="nextLb()" aria-label="Suivante">›</button>
+  </div>
+
+  <!-- SIGNATURE BLUE ROOM -->
+  <section class="signature-blue" aria-label="La bibliothèque Klein blue — espace signature de Villa Indigo">
+    <div class="sb-img">
+      <img src="photos/ZR5I0943.JPG" alt="La bibliothèque Klein blue de Villa Indigo — bibliothèque sol/plafond avec poignées en laiton" loading="lazy"/>
+    </div>
+    <div class="sb-text">
+      <span class="section-label">L'espace signature</span>
+      <h2>La bibliothèque<br><em>Klein blue</em></h2>
+      <p>Entièrement habillée de bleu Klein, cette pièce iconique de Villa Indigo réunit une bibliothèque sur mesure du sol au plafond et des poignées en laiton doré. Un choix de couleur qui fait écho au ciel de l'Île de Ré.</p>
+    </div>
+  </section>
+
+  <!-- ESPACES -->
+  <section class="espaces" id="espaces" aria-label="Les espaces de Villa Indigo">
+    <div class="espaces-header">
+      <span class="section-label">Les espaces</span>
+      <h2>Une maison pensée<br><em>dans ses moindres détails</em></h2>
+    </div>
+    <div class="espaces-grid">
+      <div class="espace-card">
+        <span class="espace-num">01</span>
+        <h3>Séjour & Cuisine</h3>
+        <p>Grand espace de vie ouvert baigné de lumière. Cuisine haut de gamme : îlot en marbre, induction Novy, four Smeg. Cheminée à bois. Vue sur le patio privé.</p>
+      </div>
+      <div class="espace-card">
+        <span class="espace-num">02</span>
+        <h3>Suite Parentale</h3>
+        <p>Grande chambre king-size avec salle de bain privatisée : baignoire indépendante, douche italienne, vasque design. Grands placards intégrés.</p>
+      </div>
+      <div class="espace-card">
+        <span class="espace-num">03</span>
+        <h3>Chambre 2</h3>
+        <p>Chambre double avec écran TV et salle de douche attenante. Lumière naturelle traversante. Grands placards de rangement.</p>
+      </div>
+      <div class="espace-card">
+        <span class="espace-num">04</span>
+        <h3>Bibliothèque</h3>
+        <p>L'espace signature de la villa : entièrement habillée de bleu Klein, bibliothèque sur mesure et poignées laiton doré. Peut servir de chambre avec canapé-lit.</p>
+      </div>
+      <div class="espace-card">
+        <span class="espace-num">05</span>
+        <h3>Piscine & Extérieur</h3>
+        <p>Piscine chauffée en pierre (2,5×4 m). Cuisine d'été couverte avec plancha à gaz et réfrigérateur. Salon de jardin. Chaises longues.</p>
+      </div>
+      <div class="espace-card">
+        <span class="espace-num">06</span>
+        <h3>Terrasse en bois</h3>
+        <p>Grande terrasse en bois massif. Accès direct depuis le séjour par une baie vitrée. Salon de jardin et espace repas pour les soirées en extérieur.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPEMENTS -->
+  <section class="equipements" aria-label="Équipements de Villa Indigo">
+    <div class="equip-header">
+      <span class="section-label">Équipements</span>
+      <h2>Tout le confort,<br><em>rien n'a été oublié</em></h2>
+    </div>
+    <div class="equip-grid">
+      <div class="equip-item"><div class="equip-dot"></div><span>Piscine chauffée privée (2,5×4 m)</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Cuisine d'été couverte & plancha</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Cheminée à bois</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>WiFi haut débit</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Induction Novy</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Four Smeg</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Micro-ondes Smeg</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Lave-vaisselle Smeg</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Lave-linge Samsung</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Sèche-linge Siemens</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Réfrigérateur & congélateur</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>TV dans les chambres</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Draps fournis</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Salon de jardin & chaises longues</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Guide invités digital</span></div>
+      <div class="equip-item"><div class="equip-dot"></div><span>Meublé tourisme 4 étoiles</span></div>
+    </div>
+  </section>
+
+  <!-- SITUATION -->
+  <section class="situation" id="situation" aria-label="Localisation de Villa Indigo">
+    <div class="situation-inner">
+      <div>
+        <span class="section-label">Situation</span>
+        <h2>Au cœur du village,<br><em>à deux pas de tout</em></h2>
+        <p style="font-family:var(--serif);font-size:18px;font-weight:300;line-height:1.75;color:rgba(255,255,255,0.72);margin-top:24px">Idéalement placée au centre de Sainte-Marie-de-Ré, à deux pas de la place d'Antioche. Marché tous les matins, restaurants, cafés et loueurs de vélo — tout s'atteint à pied.</p>
+        <ul class="dist-list">
+          <li class="dist-item"><span>Plage des Gollandières</span><span>900 m · 10 min à pied</span></li>
+          <li class="dist-item"><span>Commerces & marché</span><span>100 m · 2 min</span></li>
+          <li class="dist-item"><span>Location de vélos</span><span>200 m · 3 min</span></li>
+          <li class="dist-item"><span>Saint-Martin-de-Ré</span><span>5 km · 15 min vélo</span></li>
+          <li class="dist-item"><span>Pont de l'Île de Ré</span><span>18 km · 20 min voiture</span></li>
+          <li class="dist-item"><span>La Rochelle</span><span>35 km · 45 min voiture</span></li>
+        </ul>
+        <p style="margin-top:28px;font-family:var(--sans);font-size:12px;color:rgba(255,255,255,0.35);letter-spacing:0.04em">40 rue du 14 juillet · 17740 Sainte-Marie-de-Ré</p>
+      </div>
+      <div>
+        <iframe class="situation-map"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2793.14!2d-1.3178!3d46.1535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48014d26a89b3bed%3A0x1!2sSainte-Marie-de-R%C3%A9!5e0!3m2!1sfr!2sfr!4v1234567890"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Localisation de Villa Indigo — Sainte-Marie-de-Ré, Île de Ré">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFS -->
+  <section class="tarifs" id="tarifs" aria-label="Tarifs et réservation Villa Indigo">
+    <div class="tarifs-inner">
+      <span class="section-label">Tarifs & Réservation</span>
+      <h2>Location haute saison<br><em>Juillet & Août</em></h2>
+      <div class="prix-display">
+        <span class="prix-chiffre">3 490 €</span>
+        <span class="prix-unite">/ semaine</span>
+      </div>
+      <div class="tarifs-grid">
+        <div class="tarif-cell"><span class="tarif-cell-label">Arrivée / Départ</span><div class="tarif-cell-val">Samedi</div></div>
+        <div class="tarif-cell"><span class="tarif-cell-label">Durée minimale</span><div class="tarif-cell-val">1 semaine</div></div>
+        <div class="tarif-cell"><span class="tarif-cell-label">Caution</span><div class="tarif-cell-val">3 000 €</div></div>
+        <div class="tarif-cell"><span class="tarif-cell-label">Arrhes</span><div class="tarif-cell-val">50 % à la réservation</div></div>
+        <div class="tarif-cell"><span class="tarif-cell-label">Solde</span><div class="tarif-cell-val">2 semaines avant</div></div>
+        <div class="tarif-cell"><span class="tarif-cell-label">Ménage fin de séjour</span><div class="tarif-cell-val">150 € sur place</div></div>
+      </div>
+      <p style="font-family:var(--sans);font-size:12px;color:rgba(255,255,255,0.35);margin-bottom:8px">Taxe de séjour et draps inclus dans le prix.</p>
+      <div class="cta-row">
+        <a href="https://www.iledereloc.com/maison-location.php?id=8580" target="_blank" rel="noopener" class="btn-primary">Voir les disponibilités</a>
+        <a href="tel:+33619051905" class="btn-outline">06 19 05 19 05</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="quote-block" aria-hidden="true">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">Une adresse que l'on garde précieusement — l'élégance d'une maison d'architecte sur l'une des plus belles îles de France.</p>
+    <span class="quote-attr">Villa Indigo · Sainte-Marie-de-Ré · Île de Ré</span>
+  </div>
+
+  <!-- SEO TEXT -->
+  <section class="seo-block" aria-label="Villa Indigo — description complète">
+    <div class="seo-inner">
+      <h2>Villa Indigo — Location sur l'Île de Ré</h2>
+      <p>Villa Indigo est une maison de location sur l'Île de Ré, idéalement située au cœur du village de <strong>Sainte-Marie-de-Ré</strong>. Entièrement rénovée par des architectes, elle offre une combinaison rare entre le charme de l'ancien — murs en pierre, poutres, tomettes — et un design contemporain épuré. Avec sa <strong>piscine chauffée privée</strong>, ses trois chambres confortables et ses 130 m² de surface habitable, Villa Indigo est une adresse idéale pour des vacances en famille ou entre amis sur l'Île de Ré.</p>
+      <p>Classée <strong>Meublé de Tourisme 4 étoiles</strong>, la villa dispose de tous les équipements haut de gamme : cuisine ouverte avec îlot en marbre, four Smeg, plaque induction Novy, lave-vaisselle, lave-linge Samsung, cheminée à bois, WiFi, télévisions. L'extérieur comprend une cuisine d'été couverte avec plancha à gaz, un salon de jardin et des chaises longues autour de la piscine.</p>
+      <p>À 900 m de la plage des Gollandières et à 100 m des commerces, Villa Indigo bénéficie d'une localisation exceptionnelle au centre du village, à deux pas du marché quotidien, des restaurants et des loueurs de vélo qui permettent de rejoindre Saint-Martin-de-Ré (5 km) ou La Flotte-en-Ré par les pistes cyclables de l'île.</p>
+      <p>Pour chercher <strong>Villa Indigo Île de Ré</strong> sur Airbnb, Abritel, ou Booking.com, vous retrouverez la même propriété. Réservation directe : 40 rue du 14 juillet, Sainte-Marie-de-Ré, 17740 · <strong>06 19 05 19 05</strong>.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <span class="footer-logo">Villa Indigo</span>
+        <div class="footer-klein-stripe"></div>
+        <p class="footer-tagline">Maison d'architecte avec piscine chauffée<br>au cœur de Sainte-Marie-de-Ré, Île de Ré.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+33619051905">06 19 05 19 05</a>
+        <a href="https://www.iledereloc.com/maison-location.php?id=8580" target="_blank" rel="noopener">Annonce Île de Ré Loc</a>
+        <p style="margin-top:16px;line-height:1.6">40 rue du 14 juillet<br>17740 Sainte-Marie-de-Ré</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <a href="#galerie">Galerie photos</a>
+        <a href="#espaces">Les espaces</a>
+        <a href="#situation">Situation</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="villa-indigo.html">Guide des invités</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Villa Indigo · Sainte-Marie-de-Ré · Île de Ré</span>
+      <span>N° enregistrement : 17360 000540 B8</span>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50), {passive:true});
+
+    const photos = [
+      {src:'photos/ZR5I0974.JPG',alt:'Vue plongeante piscine chauffée Villa Indigo'},
+      {src:'photos/ZR5I0935.JPG',alt:'Salon avec cheminée et vue sur patio'},
+      {src:'photos/ZR5I0938.JPG',alt:'Séjour lumineux de Villa Indigo'},
+      {src:'photos/ZR5I0943.JPG',alt:'Bibliothèque Klein blue de Villa Indigo'},
+      {src:'photos/ZR5I0966.JPG',alt:'Extérieur de Villa Indigo'},
+      {src:'photos/ZR5I0968.JPG',alt:'Terrasse et façade bois'},
+      {src:'photos/ZR5I0941.JPG',alt:'Cuisine design avec îlot en marbre'},
+      {src:'photos/ZR5I0945.JPG',alt:'Espace intérieur Villa Indigo'},
+      {src:'photos/ZR5I0947.JPG',alt:'Chambre de Villa Indigo'},
+      {src:'photos/ZR5I0948.JPG',alt:'Chambre double Villa Indigo'},
+      {src:'photos/ZR5I0951.JPG',alt:'Suite parentale Villa Indigo'},
+      {src:'photos/ZR5I0959.JPG',alt:'Terrasse bois avec salon de jardin'},
+      {src:'photos/ZR5I0971.JPG',alt:'Piscine chauffée depuis la terrasse'},
+      {src:'photos/ZR5I0972.JPG',alt:'Vue extérieure et piscine Villa Indigo'},
+      {src:'photos/ZR5I0952.JPG',alt:'Salle de bain Villa Indigo'},
+      {src:'photos/ZR5I0953.JPG',alt:'Salle de douche Villa Indigo'},
+      {src:'photos/ZR5I0954.JPG',alt:'Détail intérieur Villa Indigo'},
+      {src:'photos/ZR5I0955.JPG',alt:'Décoration Villa Indigo'},
+      {src:'photos/ZR5I0956.JPG',alt:'Couloir Villa Indigo'},
+      {src:'photos/ZR5I0960.JPG',alt:'Patio et cuisine d\'été'},
+      {src:'photos/ZR5I0973.JPG',alt:'Vue extérieure Villa Indigo'},
+      {src:'photos/ZR5I0975.JPG',alt:'Façade de Villa Indigo'},
+      {src:'photos/ZR5I0976.JPG',alt:'Vue générale Villa Indigo'},
+    ];
+    let cur = 0;
+    const lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lb-img');
+
+    function openLb(i) {
+      cur = i; lbImg.src = photos[i].src; lbImg.alt = photos[i].alt;
+      lb.classList.add('open'); document.body.style.overflow = 'hidden';
+    }
+    function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+    function prevLb() { cur = (cur-1+photos.length)%photos.length; lbImg.src=photos[cur].src; lbImg.alt=photos[cur].alt; }
+    function nextLb() { cur = (cur+1)%photos.length; lbImg.src=photos[cur].src; lbImg.alt=photos[cur].alt; }
+    lb.addEventListener('click', e => { if(e.target===lb) closeLb(); });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key==='Escape') closeLb();
+      if (e.key==='ArrowLeft') prevLb();
+      if (e.key==='ArrowRight') nextLb();
+    });
+  </script>
+</body>
+</html>
